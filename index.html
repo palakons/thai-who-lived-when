@@ -1,0 +1,77 @@
+<!-- ... existing code ... -->
+            <span>•</span>
+            <span>พ.ศ. 1743 – 2569</span>
+            <span id="dataset-badge" class="px-2 py-0.5 bg-parchmentDark border border-ink/20 rounded text-ink font-medium">62 บุคคล &amp; เหตุการณ์</span>
+            <a href="https://www.reddit.com/r/Infographics/s/ZBspJEHUkd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-900/10 hover:bg-amber-900/20 border border-amber-900/25 rounded text-amber-950 font-sans normal-case tracking-normal font-medium transition" title="ต้นฉบับแรงบันดาลใจบน Reddit r/Infographics">
+              <span>Inspired by r/Infographics</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink leading-tight">
+<!-- ... existing code ... -->
+    <!-- Poster Editorial Footer Strip -->
+    <footer class="bg-parchmentDark border-t-2 border-ink/40 px-4 sm:px-6 py-2.5 text-xs text-inkMuted flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-bold text-ink">คำแนะนำ:</span>
+        <span>เลื่อนเมาส์หรือลากแถบปีเพื่อดูอายุในแต่ละยุค • คลิกที่แถบชื่อเพื่อดู <strong>บุคคลร่วมสมัย (Contemporaries)</strong> • ลากพื้นที่ว่างเพื่อเลื่อนซ้าย-ขวา</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-1 text-ink">
+          <span class="font-semibold">Credit &amp; Attribution:</span>
+          <span>Inspired by</span>
+          <a href="https://www.reddit.com/r/Infographics/s/ZBspJEHUkd" target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-ink/50 hover:text-red-800 hover:decoration-red-800 transition">
+            "The Big Map of Who Lived When?" shared on Reddit r/Infographics ↗
+          </a>
+        </span>
+        <span class="hidden sm:inline text-ink/30">|</span>
+        <span class="font-mono text-[11px]">
+          ค.ศ. 1200–2026 (พ.ศ. 1743–2569) • LocalStorage + <code class="bg-white/70 px-1 rounded">figures.json</code>
+        </span>
+      </div>
+    </footer>
+  </main>
+<!-- ... existing code ... -->
+    async function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.items = sanitizeDataset(parsed);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Failed to parse saved dataset, checking external figures.json:', err);
+      }
+
+      // On first visit (no localStorage edits yet), attempt to fetch external figures.json if hosted alongside index.html on GitHub Pages
+      try {
+        const resp = await fetch('./figures.json', { cache: 'no-cache' });
+        if (resp.ok) {
+          const externalData = await resp.json();
+          if (Array.isArray(externalData) && externalData.length > 0) {
+            state.items = sanitizeDataset(externalData);
+            saveDatabase(false);
+            return;
+          }
+        }
+      } catch (err) {
+        // Expected when running locally via file:// or when figures.json is not present; falls back cleanly to embedded dataset
+      }
+
+      state.items = sanitizeDataset(DEFAULT_DATASET);
+      saveDatabase(false);
+    }
+// ... existing code ... -->
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadDatabase();
+      initEventListeners();
+      renderAll();
+      // Start centered around the dynamic modern/Rattanakosin transition (1767–1950)
+      setTimeout(() => scrollToYear(1782), 60);
+    });
+  </script>
+</body>
+</html>
