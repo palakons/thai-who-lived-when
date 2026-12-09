@@ -1,16 +1,203 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใครอยู่ร่วมสมัยกับใคร? — แผนที่กาลเวลาประวัติศาสตร์ไทย (The Big Map of Thai History)</title>
+  <!-- Google Fonts: Sarabun & IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f6f2e9',
+            parchmentDark: '#ebe4d5',
+            parchmentDeep: '#dfd5c0',
+            ink: '#1c1917',
+            inkMuted: '#57534e'
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', '"Sarabun"', 'sans-serif'],
+            display: ['"Sarabun"', '"IBM Plex Sans Thai"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and archival texture styling */
+    body {
+      background-color: #f6f2e9;
+      color: #1c1917;
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+      background-image: radial-gradient(rgba(28, 25, 23, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .timeline-scroll::-webkit-scrollbar {
+      height: 11px;
+      width: 11px;
+    }
+    .timeline-scroll::-webkit-scrollbar-track {
+      background: #ebe4d5;
+      border-top: 1px solid rgba(28, 25, 23, 0.15);
+    }
+    .timeline-scroll::-webkit-scrollbar-thumb {
+      background: #a8a29e;
+      border-radius: 9999px;
+      border: 2px solid #ebe4d5;
+    }
+    .timeline-scroll::-webkit-scrollbar-thumb:hover {
+      background: #78716c;
+    }
+    .grab-cursor {
+      cursor: grab;
+    }
+    .grab-cursor:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-800 selection:text-white">
+
+  <!-- Top Archival Masthead & Controls -->
+  <header class="bg-parchment border-b-2 border-ink/80 shadow-sm z-30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-4 pb-3">
+      <!-- Top Row: Title & Primary Utility Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-inkMuted mb-1">
+            <span>THE BIG MAP OF THAI HISTORY</span>
             <span>•</span>
-            <span>พ.ศ. 1743 – 2569</span>
+            <span>พ.ศ. 1743 – 2569 (ค.ศ. 1200 – 2026)</span>
             <span id="dataset-badge" class="px-2 py-0.5 bg-parchmentDark border border-ink/20 rounded text-ink font-medium">62 บุคคล &amp; เหตุการณ์</span>
-            <a href="https://www.reddit.com/r/Infographics/s/ZBspJEHUkd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-900/10 hover:bg-amber-900/20 border border-amber-900/25 rounded text-amber-950 font-sans normal-case tracking-normal font-medium transition" title="ต้นฉบับแรงบันดาลใจบน Reddit r/Infographics">
+            <a href="https://www.reddit.com/r/Infographics/s/ZBspJEHUkd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-amber-900/10 hover:bg-amber-900/20 border border-amber-900/25 rounded-full text-amber-950 font-sans normal-case tracking-normal font-medium transition" title="ต้นฉบับแรงบันดาลใจบน Reddit r/Infographics">
               <span>Inspired by r/Infographics</span>
               <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
             </a>
           </div>
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink leading-tight">
-<!-- ... existing code ... -->
+          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink leading-tight">
+            ใครอยู่ร่วมสมัยกับใคร? <span class="font-semibold text-inkMuted text-lg sm:text-2xl">— แผนที่กาลเวลาประวัติศาสตร์ไทย</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-inkMuted mt-0.5">
+            สำรวจเส้นชีวิตกษัตริย์ ผู้นำ นักคิด กวี ศิลปิน และยุคสมัยสำคัญของไทย พร้อมเปรียบเทียบช่วงอายุที่ซ้อนทับกันในประวัติศาสตร์
+          </p>
+        </div>
+
+        <!-- Right Controls: Calendar Mode, Zoom, JSON Database -->
+        <div class="flex flex-wrap items-center gap-2 self-start">
+          <!-- Calendar Switcher -->
+          <div class="inline-flex rounded-lg border border-ink/25 bg-parchmentDark p-0.5 text-xs font-semibold" role="group" aria-label="รูปแบบปีศักราช">
+            <button type="button" data-cal-mode="both" class="cal-mode-btn px-2.5 py-1.5 rounded-md bg-ink text-parchment shadow-sm transition">พ.ศ. + ค.ศ.</button>
+            <button type="button" data-cal-mode="be" class="cal-mode-btn px-2.5 py-1.5 rounded-md text-ink hover:bg-parchment transition">พ.ศ. เท่านั้น</button>
+            <button type="button" data-cal-mode="ce" class="cal-mode-btn px-2.5 py-1.5 rounded-md text-ink hover:bg-parchment transition">ค.ศ. เท่านั้น</button>
+          </div>
+
+          <!-- Zoom Slider -->
+          <div class="flex items-center gap-2 bg-parchmentDark border border-ink/25 rounded-lg px-3 py-1.5 text-xs">
+            <span class="font-semibold text-inkMuted">ซูม:</span>
+            <button type="button" id="zoom-out-btn" class="w-5 h-5 flex items-center justify-center rounded bg-parchment border border-ink/20 font-bold hover:bg-white" title="ย่อ">−</button>
+            <input type="range" id="zoom-slider" min="2" max="12" step="0.5" value="5" class="w-20 sm:w-24 accent-stone-800 cursor-pointer" aria-label="ระดับการซูม" />
+            <button type="button" id="zoom-in-btn" class="w-5 h-5 flex items-center justify-center rounded bg-parchment border border-ink/20 font-bold hover:bg-white" title="ขยาย">+</button>
+          </div>
+
+          <!-- Open JSON DB Modal -->
+          <button type="button" id="open-db-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink text-parchment hover:bg-stone-800 text-xs font-semibold shadow-sm transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+            <span>จัดการฐานข้อมูล / JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Search, Era Jump Buttons, Year Scrubber Control -->
+      <div class="mt-3 pt-3 border-t border-ink/15 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+        <!-- Search & Era Jumpers -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="search-input" placeholder="ค้นหาชื่อ บทบาท หรือเหตุการณ์..." class="w-full pl-8 pr-7 py-1.5 text-xs bg-white/90 border border-ink/25 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/40" />
+            <svg class="w-3.5 h-3.5 text-inkMuted absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+            <button type="button" id="clear-search-btn" class="hidden absolute right-2 top-1.5 text-inkMuted hover:text-ink text-xs font-bold">✕</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1 text-[11px]">
+            <span class="text-inkMuted font-semibold mr-0.5">ไปที่ยุค:</span>
+            <button type="button" data-jump-year="1238" class="era-jump-btn px-2 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-medium transition">สุโขทัย (1781)</button>
+            <button type="button" data-jump-year="1351" class="era-jump-btn px-2 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-medium transition">อยุธยา (1894)</button>
+            <button type="button" data-jump-year="1767" class="era-jump-btn px-2 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-medium transition">ธนบุรี (2310)</button>
+            <button type="button" data-jump-year="1782" class="era-jump-btn px-2 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-medium transition">รัตนโกสินทร์ (2325)</button>
+            <button type="button" data-jump-year="1932" class="era-jump-btn px-2 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-medium transition">2475 (1932)</button>
+            <button type="button" data-jump-year="2026" class="era-jump-btn px-2 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-medium transition">ปัจจุบัน (2569)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Year Scrubber Bar -->
+        <div class="flex flex-wrap items-center gap-2 bg-amber-950/5 border border-amber-900/20 rounded-lg px-3 py-1.5 text-xs">
+          <label for="year-scrubber-slider" class="font-bold text-amber-950 whitespace-nowrap flex items-center gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            <span>สำรวจปี:</span>
+          </label>
+          <input type="range" id="year-scrubber-slider" min="1200" max="2026" value="1868" class="w-28 sm:w-40 accent-red-700 cursor-pointer" />
+          <span id="scrubber-readout" class="font-bold text-red-900 bg-white px-2 py-0.5 rounded border border-red-900/20 min-w-[140px] text-center">
+            พ.ศ. 2411 (ค.ศ. 1868)
+          </span>
+          <span id="scrubber-alive-count" class="text-[11px] font-semibold text-inkMuted whitespace-nowrap">
+            มีชีวิตอยู่ 0 คน
+          </span>
+          <button type="button" id="toggle-scrubber-lock" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-ink/20 hover:bg-parchmentDark transition" title="ล็อกหรือปลดล็อกเส้นปีตามเมาส์">
+            ตามเมาส์: เปิด
+          </button>
+        </div>
+      </div>
+
+      <!-- Third Row: 8 Category Filter Pills -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div id="category-filters" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="flex items-center gap-2 text-[11px]">
+          <button type="button" id="select-all-cats" class="underline text-inkMuted hover:text-ink font-medium">เลือกทั้งหมด</button>
+          <span class="text-ink/30">|</span>
+          <button type="button" id="clear-all-cats" class="underline text-inkMuted hover:text-ink font-medium">ล้างตัวกรอง</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Timeline Canvas Area -->
+  <main class="flex-1 flex flex-col relative overflow-hidden">
+    <div id="timeline-viewport" class="timeline-scroll flex-1 overflow-x-auto overflow-y-auto relative grab-cursor select-none">
+      <div id="timeline-canvas" class="relative min-h-[540px]">
+        <!-- Sticky Top Year Ruler -->
+        <div id="top-ruler" class="sticky top-0 z-20 h-11 bg-parchmentDark/95 backdrop-blur-sm border-b-2 border-ink/60 shadow-xs"></div>
+
+        <!-- Vertical Gridlines & Era Backdrop Columns -->
+        <div id="grid-layer" class="absolute inset-0 pointer-events-none z-0"></div>
+
+        <!-- Vertical Crosshair Scrubber Line -->
+        <div id="crosshair-line" class="absolute top-0 bottom-0 w-0.5 bg-red-600/85 pointer-events-none z-20 transition-none" style="left: 0px;">
+          <div id="crosshair-tag" class="sticky top-12 -translate-x-1/2 inline-block bg-red-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow whitespace-nowrap">
+            พ.ศ. 2411 (1868)
+          </div>
+        </div>
+
+        <!-- Packed Timeline Bars Container -->
+        <div id="bars-layer" class="relative z-10 py-4"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden py-20 text-center">
+          <p class="text-base font-bold text-ink">ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา</p>
+          <p class="text-xs text-inkMuted mt-1">ลองล้างคำค้นหาหรือเปิดหมวดหมู่เพิ่มเติมด้านบน</p>
+        </div>
+
+        <!-- Sticky Bottom Year Ruler -->
+        <div id="bottom-ruler" class="sticky bottom-0 z-20 h-10 bg-parchmentDark/95 backdrop-blur-sm border-t-2 border-ink/60"></div>
+      </div>
+    </div>
+
     <!-- Poster Editorial Footer Strip -->
-    <footer class="bg-parchmentDark border-t-2 border-ink/40 px-4 sm:px-6 py-2.5 text-xs text-inkMuted flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+    <footer class="bg-parchmentDark border-t-2 border-ink/40 px-4 sm:px-6 py-2.5 text-xs text-inkMuted flex flex-col lg:flex-row lg:items-center justify-between gap-2 z-20">
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-bold text-ink">คำแนะนำ:</span>
         <span>เลื่อนเมาส์หรือลากแถบปีเพื่อดูอายุในแต่ละยุค • คลิกที่แถบชื่อเพื่อดู <strong>บุคคลร่วมสมัย (Contemporaries)</strong> • ลากพื้นที่ว่างเพื่อเลื่อนซ้าย-ขวา</span>
@@ -30,7 +217,1030 @@
       </div>
     </footer>
   </main>
-<!-- ... existing code ... -->
+
+  <!-- Contemporary Overlap Inspector Side Drawer -->
+  <aside id="inspector-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[440px] bg-parchment border-l-2 border-ink/80 shadow-2xl z-40 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div id="inspector-header" class="p-4 border-b-2 border-ink/20 bg-parchmentDark flex items-start justify-between gap-3">
+      <div>
+        <span id="insp-category-badge" class="inline-block px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide mb-1">หมวดหมู่</span>
+        <h2 id="insp-name" class="font-display text-xl font-extrabold text-ink leading-snug">ชื่อบุคคล</h2>
+        <p id="insp-role" class="text-xs font-semibold text-inkMuted mt-0.5">บทบาทสำคัญ</p>
+      </div>
+      <button type="button" id="close-inspector-btn" class="p-1.5 rounded-lg bg-parchment hover:bg-white border border-ink/20 text-ink font-bold text-sm" aria-label="ปิดหน้าต่างรายละเอียด">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Lifespan & Quick Actions -->
+      <div class="bg-white/80 border border-ink/15 rounded-xl p-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-semibold text-inkMuted">ช่วงชีวิต / ช่วงเวลา</div>
+          <div id="insp-years" class="text-sm font-extrabold text-ink mt-0.5">พ.ศ. – (ค.ศ. –)</div>
+          <div id="insp-age" class="text-xs text-inkMuted mt-0.5">อายุรวม – ปี</div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button type="button" id="insp-jump-birth" class="px-2.5 py-1 rounded bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 text-[11px] font-semibold transition">เลื่อนไปปีเกิด</button>
+          <button type="button" id="insp-edit-item" class="px-2.5 py-1 rounded bg-ink text-parchment hover:bg-stone-800 text-[11px] font-semibold transition">แก้ไขข้อมูลนี้</button>
+        </div>
+      </div>
+
+      <!-- Biography & Significance -->
+      <div class="bg-white/80 border border-ink/15 rounded-xl p-3.5 space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-inkMuted">ประวัติและความสำคัญ</h3>
+        <p id="insp-bio" class="text-sm leading-relaxed text-ink"></p>
+        <div id="insp-highlight-box" class="pt-2 border-t border-ink/10 text-xs text-amber-950 font-medium"></div>
+      </div>
+
+      <!-- Contemporaries List -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-ink">
+            บุคคลร่วมสมัย (<span id="insp-contemp-count">0</span>)
+          </h3>
+          <select id="insp-contemp-filter" class="text-xs bg-white border border-ink/20 rounded-lg px-2 py-1 focus:outline-none">
+            <option value="all">ทุกหมวดหมู่</option>
+            <option value="royals">กษัตริย์และเชื้อพระวงศ์</option>
+            <option value="leaders">ผู้นำ การเมือง และทหาร</option>
+            <option value="thinkers">ปราชญ์ ศาสนา และนักวิชาการ</option>
+            <option value="writers">กวี นักเขียน และสื่อมวลชน</option>
+            <option value="artists">ศิลปิน สถาปนิก และคีตกวี</option>
+            <option value="entertainers">นักแสดง ดนตรี และวัฒนธรรมร่วมสมัย</option>
+            <option value="business">ธุรกิจ เศรษฐกิจ และผู้บุกเบิก</option>
+            <option value="eras">ยุคสมัยและเหตุการณ์สำคัญ</option>
+          </select>
+        </div>
+        <div id="insp-contemp-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Updatable JSON Database Modal -->
+  <div id="db-modal" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-parchment border-2 border-ink rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 bg-parchmentDark border-b-2 border-ink/20 flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg font-extrabold text-ink">จัดการฐานข้อมูลประวัติศาสตร์ (Updatable JSON Database)</h2>
+          <p class="text-xs text-inkMuted">เพิ่ม/แก้ไขข้อมูลผ่านฟอร์ม หรือแก้โค้ด JSON โดยตรง ข้อมูลจะบันทึกอัตโนมัติในเบราว์เซอร์ (LocalStorage)</p>
+        </div>
+        <button type="button" id="close-db-modal-btn" class="p-1.5 rounded-lg bg-parchment hover:bg-white border border-ink/20 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-2.5 bg-parchmentDark/60 border-b border-ink/15 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button type="button" data-db-tab="form" class="db-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-ink text-ink">ฟอร์มเพิ่ม / แก้ไขรายการ</button>
+          <button type="button" data-db-tab="json" class="db-tab-btn px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-inkMuted hover:text-ink">แก้ไข Raw JSON &amp; นำเข้า/ส่งออก</button>
+        </div>
+        <div id="db-toast" class="hidden text-xs font-semibold px-2.5 py-1 rounded bg-emerald-800 text-white">บันทึกเรียบร้อย</div>
+      </div>
+
+      <!-- Tab 1: Guided Form -->
+      <div id="db-tab-form" class="p-5 overflow-y-auto space-y-4 flex-1">
+        <form id="figure-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <input type="hidden" id="form-id" />
+
+          <div class="sm:col-span-2 flex items-center justify-between bg-amber-950/5 border border-amber-900/15 rounded-lg px-3 py-2">
+            <span id="form-mode-label" class="font-bold text-amber-950">โหมด: เพิ่มบุคคลหรือเหตุการณ์ใหม่</span>
+            <button type="button" id="form-reset-new-btn" class="underline text-inkMuted hover:text-ink font-semibold">ล้างฟอร์มเพื่อเพิ่มรายการใหม่</button>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">ชื่อบุคคล / ชื่อเหตุการณ์ (ภาษาไทย) *</label>
+            <input type="text" id="form-name" required placeholder="เช่น สมเด็จพระเจ้าตากสินมหาราช" class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">ชื่อภาษาอังกฤษ / คำอธิบายสั้น</label>
+            <input type="text" id="form-enName" placeholder="เช่น King Taksin the Great" class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">หมวดหมู่ *</label>
+            <select id="form-category" required class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25">
+              <option value="royals">กษัตริย์และเชื้อพระวงศ์ (Royals)</option>
+              <option value="leaders">ผู้นำ การเมือง และทหาร (Leaders &amp; Military)</option>
+              <option value="thinkers">ปราชญ์ ศาสนา และนักวิชาการ (Thinkers &amp; Scholars)</option>
+              <option value="writers">กวี นักเขียน และสื่อมวลชน (Writers &amp; Poets)</option>
+              <option value="artists">ศิลปิน สถาปนิก และคีตกวี (Artists &amp; Architects)</option>
+              <option value="entertainers">นักแสดง ดนตรี และวัฒนธรรมร่วมสมัย (Entertainers)</option>
+              <option value="business">ธุรกิจ เศรษฐกิจ และผู้บุกเบิก (Business &amp; Pioneers)</option>
+              <option value="eras">ยุคสมัยและเหตุการณ์สำคัญ (Eras &amp; Events)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">บทบาท / ตำแหน่ง *</label>
+            <input type="text" id="form-role" required placeholder="เช่น พระมหากษัตริย์แห่งกรุงธนบุรี" class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25" />
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">ปีเกิด / ปีเริ่มต้น (ค.ศ. 1200–2026) *</label>
+            <div class="flex items-center gap-2">
+              <input type="number" id="form-birth" min="1200" max="2026" required placeholder="1734" class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25" />
+              <span id="form-birth-be" class="text-inkMuted whitespace-nowrap font-semibold">พ.ศ. —</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">ปีเสียชีวิต / ปีสิ้นสุด (เว้นว่างหรือใส่ 2026 หากยังมีชีวิตอยู่)</label>
+            <div class="flex items-center gap-2">
+              <input type="number" id="form-death" min="1200" max="2026" placeholder="1782 (หรือเว้นว่าง)" class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25" />
+              <span id="form-death-be" class="text-inkMuted whitespace-nowrap font-semibold">พ.ศ. —</span>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-bold mb-1">ประวัติโดยย่อและความสำคัญทางประวัติศาสตร์ *</label>
+            <textarea id="form-bio" rows="3" required placeholder="อธิบายบทบาท ผลงาน และความสำคัญในประวัติศาสตร์ไทย..." class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25"></textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-bold mb-1">จุดเด่น / เหตุการณ์สำคัญที่จดจำ (Highlight)</label>
+            <input type="text" id="form-highlight" placeholder="เช่น กอบกู้เอกราชหลังเสียกรุงศรีอยุธยาครั้งที่ 2 ในปี พ.ศ. 2310" class="w-full px-3 py-2 rounded-lg bg-white border border-ink/25" />
+          </div>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" id="form-delete-btn" class="hidden px-3.5 py-2 rounded-lg bg-red-700 text-white hover:bg-red-800 font-bold transition">ลบรายการนี้</button>
+            <div class="flex items-center gap-2 ml-auto">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-ink text-parchment hover:bg-stone-800 font-bold shadow transition">บันทึกข้อมูลลงไทม์ไลน์</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Raw JSON Editor -->
+      <div id="db-tab-json" class="hidden p-5 overflow-y-auto flex-1 flex flex-col gap-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="json-apply-btn" class="px-3.5 py-1.5 rounded-lg bg-ink text-parchment hover:bg-stone-800 font-bold transition">บันทึก JSON นี้ลงไทม์ไลน์</button>
+            <button type="button" id="json-format-btn" class="px-3 py-1.5 rounded-lg bg-parchmentDark hover:bg-parchmentDeep border border-ink/20 font-semibold transition">จัดรูปแบบ (Format)</button>
+            <button type="button" id="json-export-btn" class="px-3 py-1.5 rounded-lg bg-emerald-800 text-white hover:bg-emerald-900 font-semibold transition">ดาวน์โหลด figures.json</button>
+            <label class="px-3 py-1.5 rounded-lg bg-amber-800 text-white hover:bg-amber-900 font-semibold cursor-pointer transition">
+              นำเข้าไฟล์ .json
+              <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <button type="button" id="json-reset-default-btn" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-900 hover:bg-red-200 border border-red-900/20 font-semibold transition">รีเซ็ตเป็นค่าเริ่มต้น (62 รายการ)</button>
+        </div>
+
+        <div id="json-error-banner" class="hidden p-2.5 rounded-lg bg-red-100 border border-red-400 text-red-900 font-semibold"></div>
+
+        <textarea id="json-textarea" spellcheck="false" class="w-full flex-1 min-h-[300px] font-mono text-[11px] leading-relaxed p-3 rounded-xl bg-stone-900 text-amber-100 border border-ink/40 focus:outline-none"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Embedded 62-Item Thai Historical Dataset -->
+  <script>
+    const MIN_YEAR = 1200; // พ.ศ. 1743
+    const MAX_YEAR = 2026; // พ.ศ. 2569
+    const STORAGE_KEY = 'thai_who_lived_when_db_v1';
+
+    const CATEGORIES = {
+      royals: {
+        id: 'royals',
+        label: 'กษัตริย์และเชื้อพระวงศ์',
+        shortLabel: 'กษัตริย์/เชื้อพระวงศ์',
+        bg: '#5b21b6',
+        border: '#4c1d95',
+        text: '#ffffff',
+        badgeBg: 'bg-purple-900 text-white'
+      },
+      leaders: {
+        id: 'leaders',
+        label: 'ผู้นำ การเมือง และทหาร',
+        shortLabel: 'ผู้นำ/การเมือง/ทหาร',
+        bg: '#991b1b',
+        border: '#7f1d1d',
+        text: '#ffffff',
+        badgeBg: 'bg-red-900 text-white'
+      },
+      thinkers: {
+        id: 'thinkers',
+        label: 'ปราชญ์ ศาสนา และนักวิชาการ',
+        shortLabel: 'ปราชญ์/ศาสนา/วิชาการ',
+        bg: '#166534',
+        border: '#14532d',
+        text: '#ffffff',
+        badgeBg: 'bg-emerald-900 text-white'
+      },
+      writers: {
+        id: 'writers',
+        label: 'กวี นักเขียน และสื่อมวลชน',
+        shortLabel: 'กวี/นักเขียน/สื่อ',
+        bg: '#0f766e',
+        border: '#115e59',
+        text: '#ffffff',
+        badgeBg: 'bg-teal-800 text-white'
+      },
+      artists: {
+        id: 'artists',
+        label: 'ศิลปิน สถาปนิก และคีตกวี',
+        shortLabel: 'ศิลปิน/สถาปนิก/คีตกวี',
+        bg: '#1d4ed8',
+        border: '#1e40af',
+        text: '#ffffff',
+        badgeBg: 'bg-blue-800 text-white'
+      },
+      entertainers: {
+        id: 'entertainers',
+        label: 'นักแสดง ดนตรี และวัฒนธรรมร่วมสมัย',
+        shortLabel: 'ดนตรี/บันเทิง/กีฬา',
+        bg: '#c2410c',
+        border: '#9a3412',
+        text: '#ffffff',
+        badgeBg: 'bg-orange-800 text-white'
+      },
+      business: {
+        id: 'business',
+        label: 'ธุรกิจ เศรษฐกิจ และผู้บุกเบิก',
+        shortLabel: 'ธุรกิจ/ผู้บุกเบิก',
+        bg: '#b45309',
+        border: '#92400e',
+        text: '#ffffff',
+        badgeBg: 'bg-amber-800 text-white'
+      },
+      eras: {
+        id: 'eras',
+        label: 'ยุคสมัยและเหตุการณ์สำคัญ',
+        shortLabel: 'ยุคสมัย/เหตุการณ์',
+        bg: '#d6cbb5',
+        border: '#78716c',
+        text: '#1c1917',
+        badgeBg: 'bg-stone-300 text-stone-900'
+      }
+    };
+
+    // Embedded 62-Item Curated Thai Historical Dataset
+    const DEFAULT_DATASET = [
+      // Eras & Major Historical Periods (8 items)
+      {
+        id: 'era-sukhothai',
+        name: 'อาณาจักรสุโขทัย (Sukhothai Kingdom)',
+        enName: 'Sukhothai Kingdom',
+        category: 'eras',
+        role: 'ราชธานีแห่งแรกในแถบลุ่มน้ำยม-น่าน',
+        birth: 1238,
+        death: 1438,
+        bio: 'อาณาจักรสุโขทัยสถาปนาขึ้นราว พ.ศ. 1781 เป็นศูนย์กลางสำคัญของการประดิษฐ์อักษรไทย ศิลปะสุโขทัย และการรับพระพุทธศาสนาเถรวาทแบบลังกาวงศ์ ก่อนจะผนวกเข้าเป็นส่วนหนึ่งของอาณาจักรอยุธยาในพุทธศตวรรษที่ 20',
+        highlight: 'กำเนิดลายสือไทย (พ.ศ. 1826) และศิลปะพระพุทธรูปปางลีลาอันเป็นเอกลักษณ์'
+      },
+      {
+        id: 'era-lanna',
+        name: 'อาณาจักรล้านนา (Lan Na Kingdom)',
+        enName: 'Lan Na Kingdom',
+        category: 'eras',
+        role: 'อาณาจักรอิสระแห่งภาคเหนือ',
+        birth: 1292,
+        death: 1775,
+        bio: 'ก่อตั้งโดยพญามังรายเมื่อ พ.ศ. 1835 โดยมีเชียงใหม่เป็นราชธานี มีภาษา อักษรธรรมล้านนา กฎหมายมังรายศาสตร์ และศิลปวัฒนธรรมรุ่งเรืองสืบเนื่องยาวนานก่อนรวมเข้ากับสยาม',
+        highlight: 'สถาปนาเมืองเชียงใหม่ (พ.ศ. 1839) และยุคทองวรรณกรรมล้านนาในสมัยพระเจ้าติโลกราช'
+      },
+      {
+        id: 'era-ayutthaya',
+        name: 'อาณาจักรอยุธยา (Ayutthaya Kingdom)',
+        enName: 'Ayutthaya Kingdom',
+        category: 'eras',
+        role: 'ราชธานี 417 ปีแห่งลุ่มน้ำเจ้าพระยา',
+        birth: 1351,
+        death: 1767,
+        bio: 'สถาปนาโดยสมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง) ใน พ.ศ. 1894 เติบโตเป็นมหานครการค้านานาชาติที่เชื่อมโยงเอเชียตะวันออก อินเดีย เปอร์เซีย และยุโรป ยาวนานถึง 417 ปี',
+        highlight: 'ศูนย์กลางการค้าและทูตานุทูตนานาชาติที่ยิ่งใหญ่ที่สุดแห่งหนึ่งในเอเชียตะวันออกเฉียงใต้'
+      },
+      {
+        id: 'era-thonburi',
+        name: 'กรุงธนบุรี (Thonburi Kingdom)',
+        enName: 'Thonburi Kingdom',
+        category: 'eras',
+        role: 'ราชธานีแห่งการกอบกู้และรวมแผ่นดิน',
+        birth: 1767,
+        death: 1782,
+        bio: 'ช่วงเวลา 15 ปีแห่งการฟื้นฟูบ้านเมือง รวบรวมหัวเมืองที่แตกแยกหลังเสียกรุงศรีอยุธยาครั้งที่ 2 และวางรากฐานความมั่นคงทางเศรษฐกิจและการทหารให้สยามยุคใหม่',
+        highlight: 'กอบกู้เอกราชและรวมแผ่นดินสยามให้เป็นปึกแผ่นภายในเวลาอันรวดเร็ว'
+      },
+      {
+        id: 'era-rattanakosin-early',
+        name: 'รัตนโกสินทร์ตอนต้น (รัชกาลที่ 1–3)',
+        enName: 'Early Rattanakosin Period',
+        category: 'eras',
+        role: 'ยุคฟื้นฟูศิลปวัฒนธรรมและกฎหมายตราสามดวง',
+        birth: 1782,
+        death: 1851,
+        bio: 'นับตั้งแต่การสถาปนากรุงเทพมหานครเป็นราชธานีใน พ.ศ. 2325 เป็นยุคแห่งการสังคายนาพระไตรปิฎก ชำระกฎหมายตราสามดวง และยุคทองแห่งวรรณคดีและสถาปัตยกรรม',
+        highlight: 'สถาปนากรุงเทพมหานคร (พ.ศ. 2325) และการค้าสำเภาเฟื่องฟู'
+      },
+      {
+        id: 'era-modernization',
+        name: 'ยุคปฏิรูปสยามสู่ความทันสมัย (รัชกาลที่ 4–5)',
+        enName: 'Siamese Modernization Era',
+        category: 'eras',
+        role: 'ยุคสนธิสัญญาเบาว์ริง เลิกทาส และปฏิรูประบบราชการ',
+        birth: 1851,
+        death: 1910,
+        bio: 'ยุคแห่งการเผชิญหน้ากับจักรวรรดินิยมตะวันตก การเปิดประเทศรับวิทยาการสมัยใหม่ การเลิกทาสและไพร่ การสร้างทางรถไฟ ไปรษณีย์ โทรเลข และการจัดตั้งกระทรวงสมัยใหม่',
+        highlight: 'รักษาเอกราชท่ามกลางยุคล่าอาณานิคมและประกาศเลิกทาสอย่างสมบูรณ์ (พ.ศ. 2448)'
+      },
+      {
+        id: 'era-2475',
+        name: 'การเปลี่ยนแปลงการปกครอง พ.ศ. 2475',
+        enName: 'Siamese Revolution of 1932',
+        category: 'eras',
+        role: 'จุดเริ่มต้นระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข',
+        birth: 1932,
+        death: 1933,
+        bio: 'วันที่ 24 มิถุนายน พ.ศ. 2475 คณะราษฎรเปลี่ยนแปลงการปกครองจากระบอบสมบูรณาญาสิทธิราชย์มาสู่ระบอบรัฐธรรมนูญ นับเป็นจุดเปลี่ยนสำคัญของการเมืองไทยสมัยใหม่',
+        highlight: 'ประกาศใช้พระราชบัญญัติธรรมนูญการปกครองแผ่นดินสยามชั่วคราว พ.ศ. 2475'
+      },
+      {
+        id: 'era-contemporary',
+        name: 'ประเทศไทยยุคพัฒนาและดิจิทัล',
+        enName: 'Modern & Digital Thailand',
+        category: 'eras',
+        role: 'ยุคแผนพัฒนาเศรษฐกิจฯ สู่สังคมเมืองและดิจิทัล',
+        birth: 1961,
+        death: 2026,
+        bio: 'นับตั้งแต่แผนพัฒนาเศรษฐกิจแห่งชาติฉบับที่ 1 (พ.ศ. 2504) ประเทศไทยเปลี่ยนผ่านจากสังคมเกษตรกรรมสู่ประเทศอุตสาหกรรมใหม่ การท่องเที่ยวระดับโลก และเศรษฐกิจดิจิทัล',
+        highlight: 'การเติบโตของโครงสร้างพื้นฐานเมือง การศึกษา และซอฟต์พาวเวอร์ไทยสู่เวทีโลก'
+      },
+
+      // Royals (12 items)
+      {
+        id: 'royal-ramkhamhaeng',
+        name: 'พ่อขุนรามคำแหงมหาราช',
+        enName: 'King Ramkhamhaeng the Great',
+        category: 'royals',
+        role: 'พระมหากษัตริย์รัชกาลที่ 3 แห่งราชวงศ์พระร่วง สุโขทัย',
+        birth: 1239,
+        death: 1298,
+        bio: 'ทรงขยายอาณาเขตสุโขทัยออกไปอย่างกว้างขวาง ทรงประดิษฐ์อักษรไทย (ลายสือไทย) เมื่อ พ.ศ. 1826 และทรงวางรากฐานการปกครองแบบปิตุราชาและการค้าเสรี',
+        highlight: 'ประดิษฐ์ลายสือไทย พ.ศ. 1826 และจารึกหลักที่ 1'
+      },
+      {
+        id: 'royal-mangrai',
+        name: 'พญามังรายมหาราช',
+        enName: 'King Mangrai the Great',
+        category: 'royals',
+        role: 'ปฐมกษัตริย์ผู้สถาปนาอาณาจักรล้านนา',
+        birth: 1238,
+        death: 1311,
+        bio: 'ทรงรวบรวมแว่นแคว้นโยนกและหริภุญชัยเข้าด้วยกัน สถาปนาเมืองเชียงใหม่เป็นราชธานีเมื่อ พ.ศ. 1839 และทรงเป็นพระสหายร่วมน้ำสาบานกับพ่อขุนรามคำแหงและพญางำเมือง',
+        highlight: 'สถาปนาเมืองเชียงใหม่ พ.ศ. 1839 และตรากฎหมายมังรายศาสตร์'
+      },
+      {
+        id: 'royal-uthong',
+        name: 'สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง)',
+        enName: 'King Uthong (Ramathibodi I)',
+        category: 'royals',
+        role: 'ปฐมกษัตริย์ผู้สถาปนากรุงศรีอยุธยา',
+        birth: 1314,
+        death: 1369,
+        bio: 'ทรงสถาปนากรุงศรีอยุธยาเป็นราชธานีเมื่อ พ.ศ. 1894 ทรงจัดระเบียบการปกครองแบบจตุสดมภ์ (เวียง วัง คลัง นา) และตรากฎหมายลักษณะต่าง ๆ เป็นรากฐานของอยุธยา',
+        highlight: 'สถาปนากรุงศรีอยุธยาเมื่อ พ.ศ. 1894'
+      },
+      {
+        id: 'royal-trailok',
+        name: 'สมเด็จพระบรมไตรโลกนาถ',
+        enName: 'King Borommatrailokkanat',
+        category: 'royals',
+        role: 'พระมหากษัตริย์นักปฏิรูปการปกครองแห่งกรุงศรีอยุธยา',
+        birth: 1431,
+        death: 1488,
+        bio: 'ทรงปฏิรูประบบราชการอยุธยาครั้งใหญ่โดยแยกฝ่ายทหาร (สมุหพระกลาโหม) และพลเรือน (สมุหนายก) ตรากฎหมายศักดินา และทรงพระราชนิพนธ์มหาชาติคำหลวง',
+        highlight: 'วางระบบศักดินาและแยกการปกครองฝ่ายทหาร-พลเรือนที่ใช้สืบมาอีกกว่า 400 ปี'
+      },
+      {
+        id: 'royal-naresuan',
+        name: 'สมเด็จพระนเรศวรมหาราช',
+        enName: 'King Naresuan the Great',
+        category: 'royals',
+        role: 'พระมหากษัตริย์นักรบผู้กอบกู้เอกราชกรุงศรีอยุธยา',
+        birth: 1555,
+        death: 1605,
+        bio: 'ทรงประกาศอิสรภาพ ณ เมืองแครง ใน พ.ศ. 2127 และทรงกระทำยุทธหัตถีมีชัยเหนือพระมหาอุปราชาแห่งหงสาวดี ใน พ.ศ. 2135 ทำให้กรุงศรีอยุธยากลับมามั่นคงและแผ่อำนาจสูงสุด',
+        highlight: 'ทรงกระทำยุทธหัตถีชนะพระมหาอุปราชา พ.ศ. 2135'
+      },
+      {
+        id: 'royal-narai',
+        name: 'สมเด็จพระนารายณ์มหาราช',
+        enName: 'King Narai the Great',
+        category: 'royals',
+        role: 'พระมหากษัตริย์ผู้เปิดประตูการทูตและวรรณคดีอยุธยา',
+        birth: 1633,
+        death: 1688,
+        bio: 'ทรงเจริญสัมพันธไมตรีกับนานาประเทศ โดยเฉพาะฝรั่งเศสในสมัยพระเจ้าหลุยส์ที่ 14 ทรงโปรดการดาราศาสตร์ ณ เมืองลพบุรี และทรงอุปถัมภ์กวีในยุคทองแห่งวรรณคดีอยุธยา',
+        highlight: 'ส่งคณะราชทูตโกษาปานไปฝรั่งเศส และเกิดหนังสือแบบเรียนจินดามณี'
+      },
+      {
+        id: 'royal-taksin',
+        name: 'สมเด็จพระเจ้าตากสินมหาราช',
+        enName: 'King Taksin the Great',
+        category: 'royals',
+        role: 'พระมหากษัตริย์ผู้สถาปนากรุงธนบุรี',
+        birth: 1734,
+        death: 1782,
+        bio: 'ทรงนำกำลังตีฝ่าวงล้อมพม่าจากกรุงศรีอยุธยา รวบรวมไพร่พลกอบกู้เอกราชได้ภายใน 7 เดือน และสถาปนากรุงธนบุรีเป็นราชธานี ทรงทำศึกป้องกันประเทศและฟื้นฟูเศรษฐกิจอย่างต่อเนื่อง',
+        highlight: 'กอบกู้เอกราช พ.ศ. 2310 และรวบรวมแผ่นดินสยามกลับคืนเป็นหนึ่งเดียว'
+      },
+      {
+        id: 'royal-rama1',
+        name: 'พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (ร.1)',
+        enName: 'King Rama I (Phra Phutthayotfa Chulalok)',
+        category: 'royals',
+        role: 'ปฐมกษัตริย์แห่งราชวงศ์จักรี',
+        birth: 1737,
+        death: 1809,
+        bio: 'ทรงสถาปนากรุงรัตนโกสินทร์เมื่อ พ.ศ. 2325 ทรงทำสงครามเก้าทัพป้องกันราชอาณาจักร โปรดให้สังคายนาพระไตรปิฎก ชำระกฎหมายตราสามดวง และพระราชนิพนธ์บทละครเรื่องรามเกียรติ์',
+        highlight: 'สถาปนากรุงเทพมหานคร พ.ศ. 2325 และมีชัยในสงครามเก้าทัพ'
+      },
+      {
+        id: 'royal-rama4',
+        name: 'พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว (ร.4)',
+        enName: 'King Mongkut (Rama IV)',
+        category: 'royals',
+        role: 'พระบิดาแห่งวิทยาศาสตร์ไทย',
+        birth: 1804,
+        death: 1868,
+        bio: 'ทรงผนวชอยู่ 27 พรรษา ทรงตั้งธรรมยุติกนิกาย ทรงเชี่ยวชาญภาษาอังกฤษ ละติน และดาราศาสตร์ ทรงเปิดประเทศทำสนธิสัญญาเบาว์ริง และทรงคำนวณการเกิดสุริยุปราคาเต็มดวงที่หว้ากอได้แม่นยำ',
+        highlight: 'ทรงคำนวณสุริยุปราคาเต็มดวง ณ ตำบลหว้ากอ พ.ศ. 2411'
+      },
+      {
+        id: 'royal-rama5',
+        name: 'พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (ร.5)',
+        enName: 'King Chulalongkorn (Rama V)',
+        category: 'royals',
+        role: 'พระปิยมหาราช ผู้ปฏิรูปสยามสู่ความทันสมัย',
+        birth: 1853,
+        death: 1910,
+        bio: 'ทรงประกาศเลิกทาสและระบบไพร่ ปฏิรูประบบบริหารราชการแผ่นดินตั้งกระทรวง ทรงสร้างทางรถไฟ การประปา ไฟฟ้า ไปรษณีย์ โรงเรียนสมัยใหม่ และเสด็จประพาสยุโรปเพื่อรักษาเอกราช',
+        highlight: 'ประกาศเลิกทาสอย่างสมบูรณ์และวางรากฐานสาธารณูปโภคสมัยใหม่ของไทย'
+      },
+      {
+        id: 'royal-mahidol',
+        name: 'สมเด็จพระมหิตลาธิเบศร อดุลยเดชวิกรม พระบรมราชชนก',
+        enName: 'Prince Mahidol of Songkla',
+        category: 'royals',
+        role: 'พระบิดาแห่งการแพทย์แผนปัจจุบันและการสาธารณสุขของไทย',
+        birth: 1892,
+        death: 1929,
+        bio: 'ทรงสำเร็จการศึกษาด้านสาธารณสุขและแพทยศาสตร์จากมหาวิทยาลัยฮาร์วาร์ด ทรงอุทิศพระองค์พัฒนาโรงเรียนแพทย์ศิริราช ประสานทุนมูลนิธิร็อกกีเฟลเลอร์ และทรงปฏิบัติงานเป็นแพทย์รักษาประชาชนที่เชียงใหม่',
+        highlight: 'วางรากฐานการศึกษาแพทยศาสตร์ การพยาบาล และการสาธารณสุขสมัยใหม่ของไทย'
+      },
+      {
+        id: 'royal-rama9',
+        name: 'พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร (ร.9)',
+        enName: 'King Bhumibol Adulyadej (Rama IX)',
+        category: 'royals',
+        role: 'พระมหากษัตริย์รัชกาลที่ 9 แห่งราชวงศ์จักรี',
+        birth: 1927,
+        death: 2016,
+        bio: 'ทรงครองสิริราชสมบัติยาวนาน 70 ปี ทรงริเริ่มโครงการอันเนื่องมาจากพระราชดำริกว่า 4,000 โครงการ ครอบคลุมการจัดการน้ำ ดิน ฝนหลวง และหลักปรัชญาของเศรษฐกิจพอเพียง',
+        highlight: 'สิทธิบัตรฝนหลวงและโครงการพัฒนาแหล่งน้ำ-เกษตรกรรมทั่วทุกภูมิภาค'
+      },
+
+      // Leaders, Politics & Military (8 items)
+      {
+        id: 'lead-kosapan',
+        name: 'เจ้าพระยาโกษาธิบดี (ปาน)',
+        enName: 'Kosa Pan',
+        category: 'leaders',
+        role: 'ราชทูตเอกแห่งกรุงศรีอยุธยา',
+        birth: 1633,
+        death: 1699,
+        bio: 'หัวหน้าคณะราชทูตสยามที่เดินทางไปเจริญสัมพันธไมตรี ณ ราชสำนักพระเจ้าหลุยส์ที่ 14 แห่งฝรั่งเศส ใน พ.ศ. 2229 ได้รับการยกย่องจากชาวฝรั่งเศสในด้านไหวพริบปฏิภาณและมารยาททางการทูต',
+        highlight: 'นำคณะราชทูตสยามเข้าเฝ้าพระเจ้าหลุยส์ที่ 14 ณ พระราชวังแวร์ซาย'
+      },
+      {
+        id: 'lead-suriyawong',
+        name: 'สมเด็จเจ้าพระยาบรมมหาศรีสุริยวงศ์ (ช่วง บุนนาค)',
+        enName: 'Somdet Chao Phraya Borom Maha Sri Suriyawongse',
+        category: 'leaders',
+        role: 'สมุหพระกลาโหมและผู้สำเร็จราชการแผ่นดิน',
+        birth: 1808,
+        death: 1883,
+        bio: 'รัฐบุรุษคนสำคัญในสมัยรัชกาลที่ 4 และต้นรัชกาลที่ 5 มีบทบาทหลักในการเจรจาสนธิสัญญาเบาว์ริง การต่อเรือกลไฟและการเดินเรือพาณิชย์ของสยาม และการบริหารราชการช่วงต้นรัชกาลที่ 5',
+        highlight: 'ผู้สำเร็จราชการแผ่นดินในช่วงต้นรัชสมัยพระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว'
+      },
+      {
+        id: 'lead-phibun',
+        name: 'จอมพล แปลก พิบูลสงคราม',
+        enName: 'Field Marshal Plaek Phibunsongkhram',
+        category: 'leaders',
+        role: 'นายกรัฐมนตรีผู้ดำรงตำแหน่งยาวนานที่สุดของไทย',
+        birth: 1897,
+        death: 1964,
+        bio: 'หนึ่งในแกนนำคณะราษฎรสายทหาร ดำรงตำแหน่งนายกรัฐมนตรีรวมกว่า 15 ปี เปลี่ยนชื่อประเทศจาก "สยาม" เป็น "ไทย" ใน พ.ศ. 2482 ประกาศรัฐนิยม และนำพาประเทศผ่านช่วงสงครามโลกครั้งที่ 2 และยุคสงครามเย็น',
+        highlight: 'เปลี่ยนชื่อประเทศเป็น "ประเทศไทย" (พ.ศ. 2482) และสร้างอัตลักษณ์ชาตินิยมสมัยใหม่'
+      },
+      {
+        id: 'lead-pridi',
+        name: 'ปรีดี พนมยงค์',
+        enName: 'Pridi Banomyong',
+        category: 'leaders',
+        role: 'รัฐบุรุษอาวุโส ผู้นำคณะราษฎรฝ่ายพลเรือน และหัวหน้าขบวนการเสรีไทย',
+        birth: 1900,
+        death: 1983,
+        bio: 'นักกฎหมายและนักเศรษฐศาสตร์ ผู้ก่อตั้งมหาวิทยาลัยธรรมศาสตร์และการเมือง ผู้สำเร็จราชการแทนพระองค์ และหัวหน้าขบวนการเสรีไทยในประเทศช่วงสงครามโลกครั้งที่ 2 ที่ช่วยให้ไทยรอดพ้นสถานะผู้แพ้สงคราม',
+        highlight: 'ก่อตั้งมหาวิทยาลัยธรรมศาสตร์ (พ.ศ. 2477) และนำขบวนการเสรีไทยกอบกู้เอกราช'
+      },
+      {
+        id: 'lead-seni',
+        name: 'หม่อมราชวงศ์เสนีย์ ปราโมช',
+        enName: 'M.R. Seni Pramoj',
+        category: 'leaders',
+        role: 'เอกอัครราชทูต ณ กรุงวอชิงตัน ผู้นำเสรีไทยนอกประเทศ และอดีตนายกรัฐมนตรี',
+        birth: 1905,
+        death: 1997,
+        bio: 'ปฏิเสธการส่งมอบคำประกาศสงครามของรัฐบาลไทยต่อสหรัฐอเมริกาใน พ.ศ. 2485 และจัดตั้งขบวนการเสรีไทยในต่างประเทศเพื่อยืนยันเจตนารมณ์รักสันติภาพของประชาชนไทย',
+        highlight: 'ประกาศขบวนการเสรีไทยในสหรัฐอเมริกาช่วงสงครามโลกครั้งที่ 2'
+      },
+      {
+        id: 'lead-kukrit',
+        name: 'พลตรี หม่อมราชวงศ์คึกฤทธิ์ ปราโมช',
+        enName: 'M.R. Kukrit Pramoj',
+        category: 'leaders',
+        role: 'อดีตนายกรัฐมนตรี นักเขียน และศิลปินแห่งชาติ',
+        birth: 1911,
+        death: 1995,
+        bio: 'ผู้ก่อตั้งหนังสือพิมพ์สยามรัฐ ผู้ประพันธ์นวนิยายอมตะ "สี่แผ่นดิน" และ "ไผ่แดง" และดำรงตำแหน่งนายกรัฐมนตรีคนที่ 13 ผู้เปิดสัมพันธ์ทางการทูตกับสาธารณรัฐประชาชนจีนใน พ.ศ. 2518',
+        highlight: 'เปิดความสัมพันธ์ทางการทูตไทย–จีน (พ.ศ. 2518) และประพันธ์เรื่อง "สี่แผ่นดิน"'
+      },
+      {
+        id: 'lead-prem',
+        name: 'พลเอก เปรม ติณสูลานนท์',
+        enName: 'General Prem Tinsulanonda',
+        category: 'leaders',
+        role: 'อดีตนายกรัฐมนตรี ประธานองคมนตรี และรัฐบุรุษ',
+        birth: 1920,
+        death: 2019,
+        bio: 'ดำรงตำแหน่งนายกรัฐมนตรีระหว่าง พ.ศ. 2523–2531 มีบทบาทสำคัญในการออกคำสั่งสำนักนายกรัฐมนตรีที่ 66/2523 ยุติความขัดแย้งทางอาวุธในประเทศ และพัฒนาโครงการอีสเทิร์นซีบอร์ด',
+        highlight: 'นโยบายการเมืองนำการทหาร (66/2523) และการวางรากฐานอุตสาหกรรมชายฝั่งทะเลตะวันออก'
+      },
+      {
+        id: 'lead-chatichai',
+        name: 'พลเอก ชาติชาย ชุณหะวัณ',
+        enName: 'General Chatichai Choonhavan',
+        category: 'leaders',
+        role: 'นายกรัฐมนตรีคนที่ 17 ผู้ผลักดันนโยบาย "เปลี่ยนสนามรบเป็นสนามการค้า"',
+        birth: 1920,
+        death: 1998,
+        bio: 'นักการทูตและนายกรัฐมนตรีที่มาจากการเลือกตั้งในยุคเศรษฐกิจเฟื่องฟูช่วงปลายทศวรรษ 2530 ผลักดันความร่วมมือทางเศรษฐกิจกับประเทศเพื่อนบ้านในภูมิภาคอินโดจีน',
+        highlight: 'วิสัยทัศน์ "เปลี่ยนสนามรบเป็นสนามการค้า" ยกระดับเศรษฐกิจไทยและภูมิภาคอินโดจีน'
+      },
+
+      // Thinkers, Religion & Scholars (8 items)
+      {
+        id: 'think-lithai',
+        name: 'พระมหาธรรมราชาที่ 1 (พญาลิไท)',
+        enName: 'King Maha Thammaracha I (Lithai)',
+        category: 'thinkers',
+        role: 'พระมหากษัตริย์นักปราชญ์แห่งสุโขทัย ผู้พระราชนิพนธ์ไตรภูมิพระร่วง',
+        birth: 1300,
+        death: 1368,
+        bio: 'ทรงพระราชนิพนธ์ "เตภูมิกถา" หรือ "ไตรภูมิพระร่วง" ใน พ.ศ. 1888 ซึ่งเป็นวรรณคดีทางพระพุทธศาสนาและจักรวาลวิทยาเล่มแรกของไทยที่มีอิทธิพลต่อศิลปะและโลกทัศน์ไทยมาหลายศตวรรษ',
+        highlight: 'พระราชนิพนธ์ "ไตรภูมิพระร่วง" (พ.ศ. 1888)'
+      },
+      {
+        id: 'think-toh',
+        name: 'สมเด็จพระพุฒาจารย์ (โต พฺรหฺมรํสี)',
+        enName: 'Somdet Phra Buddhacarya (Toh)',
+        category: 'thinkers',
+        role: 'พระมหาเถระผู้เป็นศูนย์รวมศรัทธาแห่งกรุงรัตนโกสินทร์',
+        birth: 1788,
+        death: 1872,
+        bio: 'เจ้าอาวาสวัดระฆังโฆสิตารามในสมัยรัชกาลที่ 4–5 ผู้มีชื่อเสียงด้านเทศนาโวหารอันลึกซึ้ง ปัญญาแหลมคม ความสมถะ และเป็นผู้สร้างพระสมเด็จวัดระฆังอันเลื่องชื่อ',
+        highlight: 'พระคาถาชินบัญชรและพระสมเด็จวัดระฆังอันเป็นมรดกทางพุทธศิลป์'
+      },
+      {
+        id: 'think-damrong',
+        name: 'สมเด็จพระเจ้าบรมวงศ์เธอ กรมพระยาดำรงราชานุภาพ',
+        enName: 'Prince Damrong Rajanubhab',
+        category: 'thinkers',
+        role: 'พระบิดาแห่งประวัติศาสตร์และโบราณคดีไทย',
+        birth: 1862,
+        death: 1943,
+        bio: 'เสนาบดีกระทรวงมหาดไทยคนแรกผู้วางระบบมณฑลเทศาภิบาล ทรงจัดตั้งหอสมุดแห่งชาติและพิพิธภัณฑสถานแห่งชาติ ทรงนิพนธ์หนังสือประวัติศาสตร์และโบราณคดีกว่า 1,000 เรื่อง และได้รับการยกย่องจากยูเนสโก',
+        highlight: 'คนไทยคนแรกที่ได้รับการยกย่องจาก UNESCO ให้เป็นบุคคลสำคัญของโลก (พ.ศ. 2505)'
+      },
+      {
+        id: 'think-naris',
+        name: 'สมเด็จพระเจ้าบรมวงศ์เธอ เจ้าฟ้ากรมพระยานริศรานุวัดติวงศ์',
+        enName: 'Prince Narisara Nuwattiwong',
+        category: 'thinkers',
+        role: 'สมเด็จครู นายช่างใหญ่แห่งกรุงสยาม',
+        birth: 1863,
+        death: 1947,
+        bio: 'ทรงเป็นอัจฉริยบุคคลรอบด้านทั้งสถาปัตยกรรม จิตรกรรม ดนตรีไทย นาฏศิลป์ และอักษรศาสตร์ ทรงออกแบบพระอุโบสถวัดเบญจมบพิตร และทรงนิพนธ์ "สาส์นสมเด็จ" ร่วมกับกรมพระยาดำรงราชานุภาพ',
+        highlight: 'ออกแบบวัดเบญจมบพิตรและนิพนธ์ "สาส์นสมเด็จ" อันเป็นคลังความรู้ทางวัฒนธรรมไทย'
+      },
+      {
+        id: 'think-anuman',
+        name: 'พระยาอนุมานราชธน (เสฐียรโกเศศ)',
+        enName: 'Phraya Anuman Rajadhon',
+        category: 'thinkers',
+        role: 'ปราชญ์ด้านภาษาศาสตร์ คติชนวิทยา และวัฒนธรรมไทย',
+        birth: 1888,
+        death: 1969,
+        bio: 'นักปราชญ์ที่ศึกษาค้นคว้าด้วยตนเองจนเชี่ยวชาญด้านภาษา วัฒนธรรม ประเพณีไทย และคติชนวิทยา มีผลงานนิพนธ์ร่วมกับ "นาคะประทีป" กว่า 200 เรื่อง และได้รับการยกย่องจาก UNESCO',
+        highlight: 'วางรากฐานการศึกษาคติชนวิทยาและวัฒนธรรมพื้นบ้านไทยอย่างเป็นระบบ'
+      },
+      {
+        id: 'think-buddhadasa',
+        name: 'พุทธทาสภิกขุ (เงื่อม อินทปัญโญ)',
+        enName: 'Buddhadasa Bhikkhu',
+        category: 'thinkers',
+        role: 'นักคิดและนักปฏิรูปทางพุทธศาสนา ผู้ก่อตั้งสวนโมกขพลาราม',
+        birth: 1906,
+        death: 1993,
+        bio: 'ก่อตั้งสวนโมกขพลาราม อ.ไชยา จ.สุราษฎร์ธานี ใน พ.ศ. 2475 อธิบายแก่นธรรมะด้วยภาษาที่คนร่วมสมัยเข้าใจง่าย เชื่อมโยงพุทธศาสนากับวิทยาศาสตร์และทุกศาสนา ได้รับยกย่องจาก UNESCO',
+        highlight: 'ก่อตั้งสวนโมกขพลารามและปณิธาน 3 ประการเพื่อเข้าถึงหัวใจของศาสนา'
+      },
+      {
+        id: 'think-puey',
+        name: 'ศาสตราจารย์ ดร.ป๋วย อึ๊งภากรณ์',
+        enName: 'Dr. Puey Ungphakorn',
+        category: 'thinkers',
+        role: 'นักเศรษฐศาสตร์ ผู้ว่าการธนาคารแห่งประเทศไทย และอธิการบดี มธ.',
+        birth: 1916,
+        death: 1999,
+        bio: 'อดีตเสรีไทยและนักเศรษฐศาสตร์จาก LSE ผู้วางรากฐานเสถียรภาพทางการเงินและการคลังของไทย ได้รับรางวัลแมกไซไซ เจ้าของข้อเขียนอมตะ "คุณภาพแห่งชีวิต ปฏิทินแห่งความหวัง จากครรภ์มารดาถึงเชิงตะกอน"',
+        highlight: 'วางรากฐานธนาคารแห่งประเทศไทยสมัยใหม่และแนวคิดรัฐสวัสดิการจากครรภ์มารดาถึงเชิงตะกอน'
+      },
+      {
+        id: 'think-payutto',
+        name: 'สมเด็จพระพุทธโฆษาจารย์ (ป. อ. ปยุตฺโต)',
+        enName: 'Somdet Phra Buddhaghosacariya (P. A. Payutto)',
+        category: 'thinkers',
+        role: 'ปราชญ์ทางพระพุทธศาสนา เจ้าของรางวัลการศึกษาเพื่อสันติภาพ UNESCO',
+        birth: 1938,
+        death: 2026,
+        bio: 'ผู้รจนาคัมภีร์ "พุทธธรรม" และ "พจนานุกรมพุทธศาสตร์" ที่เชื่อมโยงหลักพุทธธรรมเข้ากับสังคมศาสตร์ เศรษฐศาสตร์ สิ่งแวดล้อม และวิทยาศาสตร์สมัยใหม่อย่างลึกซึ้ง',
+        highlight: 'รจนาหนังสือ "พุทธธรรม" และได้รับรางวัลการศึกษาเพื่อสันติภาพจาก UNESCO (พ.ศ. 2537)'
+      },
+
+      // Writers, Poets & Journalists (8 items)
+      {
+        id: 'writ-siprat',
+        name: 'ศรีปราชญ์',
+        enName: 'Sri Prat',
+        category: 'writers',
+        role: 'กวีเอกในราชสำนักสมเด็จพระนารายณ์มหาราช',
+        birth: 1653,
+        death: 1683,
+        bio: 'บุตรของพระโหราธิบดี ผู้มีปฏิภาณโวหารเป็นเลิศตั้งแต่วัยเยาว์ เจ้าของผลงาน "กำสรวลสมุทร" และ "อนิรุทธคำฉันท์" รวมถึงตำนานโคลงบทสุดท้ายก่อนถูกประหารที่เมืองนครศรีธรรมราช',
+        highlight: 'ตำนานกวีเอกผู้รจนาโคลงสี่สุภาพสดได้อย่างเฉียบคม'
+      },
+      {
+        id: 'writ-sunthornphu',
+        name: 'สุนทรภู่ (พระสุนทรโวหาร)',
+        enName: 'Sunthorn Phu',
+        category: 'writers',
+        role: 'กวีเอกแห่งกรุงรัตนโกสินทร์ และบุคคลสำคัญของโลก UNESCO',
+        birth: 1786,
+        death: 1855,
+        bio: 'กวีสามัญชนผู้ยกระดับกลอนสุภาพ (กลอนแปด) ให้ไพเราะถึงขีดสุด เจ้าของผลงานอมตะ "พระอภัยมณี" นิราศภูเขาทอง และสุภาษิตสอนหญิง ได้รับยกย่องจาก UNESCO ใน พ.ศ. 2529',
+        highlight: 'มหากาพย์ "พระอภัยมณี" และวรรณกรรมนิราศที่สะท้อนวิถีชีวิตชาวสยาม'
+      },
+      {
+        id: 'writ-thianwan',
+        name: 'เทียนวรรณ (ต.ว.ส. วัณณาโภ)',
+        enName: 'Thianwan',
+        category: 'writers',
+        role: 'นักคิด นักเขียน และนักหนังสือพิมพ์ผู้บุกเบิกแนวคิดประชาธิปไตย',
+        birth: 1842,
+        death: 1915,
+        bio: 'ปัญญาชนหัวก้าวหน้าในสมัยรัชกาลที่ 5 ผู้เสนอแนวคิดเรื่องรัฐสภา การเลิกทาส การศึกษาของสตรี และการเลิกบ่อนการพนันผ่านหนังสือพิมพ์ "ตุลวิภาคพจนกิจ" และ "ศิริพจนภาค"',
+        highlight: 'ผู้บุกเบิกการวิพากษ์สังคมผ่านสื่อสิ่งพิมพ์และเสนอแนวคิดระบบรัฐสภาในสยาม'
+      },
+      {
+        id: 'writ-siburapha',
+        name: 'ศรีบูรพา (กุหลาบ สายประดิษฐ์)',
+        enName: 'Sriburapha (Kulap Saipradit)',
+        category: 'writers',
+        role: 'นักประพันธ์และนักหนังสือพิมพ์ผู้ยึดมั่นในอุดมการณ์เพื่อประชาชน',
+        birth: 1905,
+        death: 1974,
+        bio: 'ผู้ประพันธ์นวนิยายอมตะ "ข้างหลังภาพ" และ "แลไปข้างหน้า" นายกสมาคมหนังสือพิมพ์แห่งประเทศไทย ผู้ยืนหยัดเรียกร้องเสรีภาพสื่อมวลชนและสันติภาพ ได้รับการยกย่องจาก UNESCO',
+        highlight: 'ประพันธ์ "ข้างหลังภาพ" และยกระดับวรรณกรรมเพื่อชีวิตและสิทธิมนุษยชน'
+      },
+      {
+        id: 'writ-malai',
+        name: 'มาลัย ชูพินิจ (เรียมเอง / แม่อนงค์)',
+        enName: 'Malai Chuphinit',
+        category: 'writers',
+        role: 'บรมครูแห่งวงการหนังสือพิมพ์และนักเขียนเรื่องสั้น-นวนิยาย',
+        birth: 1906,
+        death: 1963,
+        bio: 'นักเขียนผู้สร้างสรรค์ผลงานทั้งแนวโรแมนติกและสารคดีป่าอย่าง "ล่องไพร" และ "ทุ่งมหาราช" รวมถึงเป็นบรรณาธิการผู้วางมาตรฐานวิชาชีพหนังสือพิมพ์ไทยยุคใหม่',
+        highlight: 'นวนิยาย "ทุ่งมหาราช" และชุด "ล่องไพร" ที่ครองใจผู้อ่านหลายชั่วอายุคน'
+      },
+      {
+        id: 'writ-jit',
+        name: 'จิตร ภูมิศักดิ์',
+        enName: 'Jit Phumisak',
+        category: 'writers',
+        role: 'นักประวัติศาสตร์ นักภาษาศาสตร์ กวี และนักคิดหัวก้าวหน้า',
+        birth: 1930,
+        death: 1966,
+        bio: 'ปัญญาชนผู้เชี่ยวชาญภาษาและศิลาจารึก ผู้เขียน "โฉมหน้าศักดินาไทย" "ความเป็นมาของคำสยาม ไทย, ลาว และขอม" และแต่งเพลง "แสงดาวแห่งศรัทธา"',
+        highlight: 'งานบุกเบิกนิรุกติศาสตร์ประวัติศาสตร์และบทเพลง "แสงดาวแห่งศรัทธา"'
+      },
+      {
+        id: 'writ-angkarn',
+        name: 'อังคาร กัลยาณพงศ์',
+        enName: 'Angkarn Kalayanapong',
+        category: 'writers',
+        role: 'กวีและจิตรกร ศิลปินแห่งชาติ สาขาวรรณศิลป์',
+        birth: 1926,
+        death: 2012,
+        bio: 'ศิษย์เอกของอาจารย์ศิลป์ พีระศรี ผู้สร้างปรากฏการณ์ใหม่ให้วงการกวีนิพนธ์ไทยด้วยพลังภาษาที่อิสระ ลึกซึ้ง และเชื่อมโยงธรรมชาติกับจิตวิญญาณ เจ้าของผลงาน "กวีนิพนธ์ของอังคาร กัลยาณพงศ์"',
+        highlight: 'รางวัลซีไรต์ (พ.ศ. 2529) และผู้พลิกโฉมกวีนิพนธ์ไทยร่วมสมัย'
+      },
+      {
+        id: 'writ-rong',
+        name: '’รงค์ วงษ์สวรรค์',
+        enName: 'Rong Wongsawan',
+        category: 'writers',
+        role: 'พญาอินทรีแห่งสวนอักษร ศิลปินแห่งชาติ สาขาวรรณศิลป์',
+        birth: 1932,
+        death: 2009,
+        bio: 'นักเขียนและคอลัมนิสต์ผู้บัญญัติสำนวนภาษาเฉพาะตัวอันจัดจ้านและมีชีวิตชีวา บันทึกบรรยากาศสังคมไทยและชีวิตคนชายขอบในซานฟรานซิสโกผ่านผลงานอย่าง "สนิมสร้อย" และ "เสเพลบอยชาวไร่"',
+        highlight: 'ผู้สร้างเอกลักษณ์สำนวนภาษา "เพรียวลม" ในวงการวรรณกรรมและวารสารศาสตร์ไทย'
+      },
+
+      // Artists, Architects & Composers (6 items)
+      {
+        id: 'art-khrua-in-khong',
+        name: 'ขรัวอินโข่ง (พระอาจารย์อินโข่ง)',
+        enName: 'Khrua In Khong',
+        category: 'artists',
+        role: 'จิตรกรเอกสมัยรัชกาลที่ 4 ผู้บุกเบิกจิตรกรรมแบบทัศนียวิทยาตะวันตก',
+        birth: 1800,
+        death: 1868,
+        bio: 'จิตรกรฝีมือเยี่ยมในสมัยรัชกาลที่ 4 ผู้เขียนภาพจิตรกรรมฝาผนังพระอุโบสถวัดบวรนิเวศวิหารและวัดบรมนิวาส โดยนำหลักแสงเงาและทัศนียวิทยา (Perspective) แบบตะวันตกมาผสานกับปริศนาธรรมได้อย่างน่าทึ่ง',
+        highlight: 'จิตรกรรมฝาผนังปริศนาธรรมแบบตะวันตก ณ วัดบวรนิเวศวิหาร'
+      },
+      {
+        id: 'art-luang-pradit',
+        name: 'หลวงประดิษฐไพเราะ (ศร ศิลปบรรเลง)',
+        enName: 'Luang Pradit Phairoh (Sorn Silapabanleng)',
+        category: 'artists',
+        role: 'บรมครูแห่งวงการดนตรีไทยและระนาดเอก',
+        birth: 1881,
+        death: 1954,
+        bio: 'คีตกวีเอกผู้ประพันธ์เพลงไทยเดิมอมตะกว่า 200 เพลง เช่น ลาวดวงเดือน แสนคำนึง โหมโรงไอยเรศ และเป็นผู้วางระบบการบันทึกโน้ตดนตรีไทยสากล รวมถึงเปิดกว้างรับเครื่องดนตรีสากลมาประยุกต์',
+        highlight: 'ประพันธ์เพลง "ลาวดวงเดือน" และเป็นแรงบันดาลใจของภาพยนตร์ "โหมโรง"'
+      },
+      {
+        id: 'art-silpa',
+        name: 'ศาสตราจารย์ ศิลป์ พีระศรี (Corrado Feroci)',
+        enName: 'Silpa Bhirasri',
+        category: 'artists',
+        role: 'บิดาแห่งศิลปะร่วมสมัยของไทย และผู้ก่อตั้งมหาวิทยาลัยศิลปากร',
+        birth: 1892,
+        death: 1962,
+        bio: 'ประติมากรชาวอิตาลีที่เดินทางมารับราชการในสยามตั้งแต่ พ.ศ. 2466 ทรงออกแบบอนุสาวรีย์สำคัญของชาติ เช่น อนุสาวรีย์ประชาธิปไตย อนุสาวรีย์ชัยสมรภูมิ และก่อตั้งโรงเรียนประณีตศิลปกรรม (มหาวิทยาลัยศิลปากร)',
+        highlight: 'ก่อตั้งมหาวิทยาลัยศิลปากร (พ.ศ. 2486) และวางรากฐานศิลปะสมัยใหม่ของไทย'
+      },
+      {
+        id: 'art-fua',
+        name: 'ฟัว หริพิทักษ์',
+        enName: 'Fua Haripitak',
+        category: 'artists',
+        role: 'ศิลปินแห่งชาติ ผู้ทุ่มเทอนุรักษ์จิตรกรรมฝาผนังไทยโบราณ',
+        birth: 1910,
+        death: 1993,
+        bio: 'ศิษย์รุ่นแรกของอาจารย์ศิลป์ พีระศรี และศิษย์มหาวิทยาลัยวิศวภารตี (ศานตินิเกตัน) อินเดีย ผสมผสานเทคนิคอิมเพรสชันนิสม์-คิวบิสม์ และอุทิศชีวิตคัดลอกอนุรักษ์จิตรกรรมฝาผนังหอไตรวัดระฆังฯ ได้รับรางวัลแมกไซไซ',
+        highlight: 'บูรณะและคัดลอกจิตรกรรมฝาผนังหอไตรวัดระฆังโฆสิตารามด้วยความวิริยะอุตสาหะ'
+      },
+      {
+        id: 'art-thawan',
+        name: 'ดร.ถวัลย์ ดัชนี',
+        enName: 'Thawan Duchanee',
+        category: 'artists',
+        role: 'จิตรกรเอกระดับนานาชาติ ศิลปินแห่งชาติ ผู้สร้าง "บ้านดำ"',
+        birth: 1939,
+        death: 2014,
+        bio: 'ศิลปินผู้สร้างสรรค์ผลงานจิตรกรรมและสถาปัตยกรรมที่ทรงพลัง สะท้อนปรัชญาพุทธศาสนา สัญชาตญาณ และศิลปะล้านนาสู่เวทีโลก ผ่านพิพิธภัณฑ์บ้านดำ จ.เชียงราย',
+        highlight: 'ผลงานชุดไตรภูมิพระร่วงและพิพิธภัณฑ์บ้านดำ จ.เชียงราย'
+      },
+      {
+        id: 'art-chalermchai',
+        name: 'อาจารย์เฉลิมชัย โฆษิตพิพัฒน์',
+        enName: 'Chalermchai Kositpipat',
+        category: 'artists',
+        role: 'จิตรกรและสถาปนิก ศิลปินแห่งชาติ ผู้สร้างสรรค์ "วัดร่องขุ่น"',
+        birth: 1955,
+        death: 2026,
+        bio: 'ผู้บุกเบิกศิลปะไทยร่วมสมัยแนวพุทธศิลป์ นำผลงานจิตรกรรมไทยไปแสดงในระดับโลก และอุทิศตนสร้าง "วัดร่องขุ่น" จ.เชียงราย ให้เป็นสถาปัตยกรรมพุทธศิลป์ร่วมสมัยอันโดดเด่น',
+        highlight: 'ออกแบบและสร้างสรรค์วัดร่องขุ่น จ.เชียงราย'
+      },
+
+      // Entertainers, Music & Pop Culture (6 items)
+      {
+        id: 'ent-mitr',
+        name: 'มิตร ชัยบัญชา',
+        enName: 'Mitr Chaibancha',
+        category: 'entertainers',
+        role: 'พระเอกภาพยนตร์ขวัญใจมหาชนตลอดกาลแห่งยุคทองหนังไทย 16 มม.',
+        birth: 1934,
+        death: 1970,
+        bio: 'นักแสดงภาพยนตร์ผู้แสดงนำมากกว่า 260 เรื่องภายในเวลาเพียง 13 ปี อาทิ มนต์รักลูกทุ่ง เงิน เงิน เงิน และอินทรีแดง เป็นสัญลักษณ์ความนิยมสูงสุดของวงการภาพยนตร์ไทย',
+        highlight: 'ปรากฏการณ์ความนิยมสูงสุดของภาพยนตร์ไทย 16 มม. และตำนาน "อินทรีแดง"'
+      },
+      {
+        id: 'ent-pumpuang',
+        name: 'พุ่มพวง ดวงจันทร์',
+        enName: 'Pumpuang Duangjan',
+        category: 'entertainers',
+        role: 'ราชินีลูกทุ่ง ผู้ปฏิวัติวงการเพลงลูกทุ่งไทย',
+        birth: 1961,
+        death: 1992,
+        bio: 'นักร้องลูกทุ่งอัจฉริยะผู้ผสานดนตรีลูกทุ่งเข้ากับจังหวะสตริงคอมโบและเครื่องแต่งกายสมัยใหม่ สร้างบทเพลงอมตะอย่าง "สาวนาสั่งแฟน" "นักร้องบ้านนอก" และ "กระแซะเข้ามาซิ"',
+        highlight: 'ยกระดับเพลงลูกทุ่งไทยให้เข้าถึงคนเมืองและครองใจคนไทยทุกชนชั้น'
+      },
+      {
+        id: 'ent-bird',
+        name: 'ธงไชย แมคอินไตย์ (เบิร์ด)',
+        enName: 'Thongchai McIntyre (Bird)',
+        category: 'entertainers',
+        role: 'ซูเปอร์สตาร์อันดับหนึ่งตลอดกาลของวงการเพลงป๊อปไทย และศิลปินแห่งชาติ',
+        birth: 1958,
+        death: 2026,
+        bio: 'ศิลปินผู้สร้างสถิติยอดขายอัลบั้มทะลุล้านตลับหลายชุดติดต่อกัน (เช่น บูมเมอแรง พริกขี้หนู ชุดรับแขก) และครองความนิยมในวงการดนตรีและละครไทยยาวนานกว่า 4 ทศวรรษ',
+        highlight: 'อัลบั้ม "ชุดรับแขก" ยอดขายสูงสุดในประวัติศาสตร์วงการเพลงไทยกว่า 5 ล้านชุด'
+      },
+      {
+        id: 'ent-carabao',
+        name: 'ยืนยง โอภากุล (แอ๊ด คาราบาว)',
+        enName: 'Aed Carabao',
+        category: 'entertainers',
+        role: 'ศิลปินเพลงเพื่อชีวิตระดับตำนาน และศิลปินแห่งชาติ',
+        birth: 1954,
+        death: 2026,
+        bio: 'ผู้ก่อตั้งวง "คาราบาว" นำดนตรีร็อกและสามช่ามาผสานกับเนื้อหาสะท้อนสังคม การเมือง และชีวิตคนทำงาน เจ้าของอัลบั้มระดับตำนาน "เมด อิน ไทยแลนด์" (พ.ศ. 2527)',
+        highlight: 'อัลบั้ม "เมด อิน ไทยแลนด์" สร้างปรากฏการณ์เพลงเพื่อชีวิตในกระแสหลัก'
+      },
+      {
+        id: 'ent-tony',
+        name: 'ทัชชกร ยีรัมย์ (จา พนม / Tony Jaa)',
+        enName: 'Tony Jaa',
+        category: 'entertainers',
+        role: 'นักแสดงศิลปะการต่อสู้ผู้พามวยไทยโบราณสู่ฮอลลีวูด',
+        birth: 1976,
+        death: 2026,
+        bio: 'โด่งดังไปทั่วโลกจากภาพยนตร์ "องค์บาก" (พ.ศ. 2546) และ "ต้มยำกุ้ง" ด้วยการแสดงคิวบู๊จริงไม่ใช้ตัวแสดงแทน ก่อนก้าวสู่ภาพยนตร์ระดับโลกอย่าง Fast & Furious 7 และ John Wick: Chapter 4',
+        highlight: 'สร้างปรากฏการณ์ "องค์บาก" ปลุกกระแสมวยไทยโบราณไปทั่วโลก'
+      },
+      {
+        id: 'ent-lisa',
+        name: 'ลลิษา มโนบาล (ลิซ่า BLACKPINK)',
+        enName: 'Lalisa Manobal (Lisa)',
+        category: 'entertainers',
+        role: 'ศิลปินระดับโลกและไอคอนวัฒนธรรมป๊อปแห่งศตวรรษที่ 21',
+        birth: 1997,
+        death: 2026,
+        bio: 'ศิลปินชาวไทยที่สร้างประวัติศาสตร์ในอุตสาหกรรมดนตรีระดับโลกทั้งในฐานะสมาชิกวง BLACKPINK และศิลปินเดี่ยว ผู้สร้างสถิติ Guinness World Records หลายรายการและเผยแพร่วัฒนธรรมไทยสู่สายตาคนรุ่นใหม่ทั่วโลก',
+        highlight: 'ศิลปินเดี่ยวเอเชียคนแรกที่คว้ารางวัล MTV VMA และสร้างอิทธิพลทางวัฒนธรรมระดับโลก'
+      },
+
+      // Business, Economy & Pioneers (6 items)
+      {
+        id: 'bus-bradley',
+        name: 'หมอบรัดเลย์ (Dan Beach Bradley)',
+        enName: 'Dr. Dan Beach Bradley',
+        category: 'business',
+        role: 'ผู้บุกเบิกการพิมพ์หนังสือพิมพ์ การแพทย์สมัยใหม่ และการปลูกฝีในสยาม',
+        birth: 1804,
+        death: 1873,
+        bio: 'มิชชันนารีชาวอเมริกันผู้เดินทางเข้าสยามใน พ.ศ. 2378 นำแท่นพิมพ์อักษรไทยเข้ามาจัดพิมพ์ "บางกอกรีคอร์เดอร์" (หนังสือพิมพ์ฉบับแรกของไทย) ทำการผ่าตัดสมัยใหม่ครั้งแรก และริเริ่มการปลูกฝีป้องกันไข้ทรพิษ',
+        highlight: 'ออกหนังสือพิมพ์ "บางกอกรีคอร์เดอร์" และบุกเบิกการพิมพ์และสาธารณสุขสมัยใหม่'
+      },
+      {
+        id: 'bus-lert',
+        name: 'พระยาภักดีนรเศรษฐ (เลิศ เศรษฐบุตร)',
+        enName: 'Nai Lert (Phraya Bhakdi Norasresth)',
+        category: 'business',
+        role: 'นักธุรกิจผู้บุกเบิกรถเมล์ขาว โรงน้ำแข็ง และกิจการโรงแรมในกรุงเทพฯ',
+        birth: 1872,
+        death: 1945,
+        bio: 'ผู้ประกอบการชาวไทยผู้ริเริ่มกิจการห้างสรรพสินค้า "ห้างนายเลิศ" โรงน้ำแข็งแห่งแรกของสยาม เรือเมล์ขาว และ "รถเมล์ขาวนายเลิศ" ระบบขนส่งมวลชนทางบกยุคบุกเบิกของกรุงเทพฯ',
+        highlight: 'ผู้ก่อตั้ง "รถเมล์ขาวนายเลิศ" และโรงน้ำแข็งแห่งแรกในสยาม'
+      },
+      {
+        id: 'bus-chin',
+        name: 'ชิน โสภณพนิช',
+        enName: 'Chin Sophonpanich',
+        category: 'business',
+        role: 'ผู้บุกเบิกธนาคารกรุงเทพและระบบการเงินการค้าระหว่างประเทศของไทย',
+        birth: 1910,
+        death: 1988,
+        bio: 'ผู้ร่วมก่อตั้งและนำพาธนาคารกรุงเทพเติบโตจากธนาคารขนาดเล็กสู่ธนาคารพาณิชย์ที่ใหญ่ที่สุดในเอเชียตะวันออกเฉียงใต้ วางรากฐานสินเชื่อเพื่อการส่งออกและอุตสาหกรรมไทยยุคหลังสงคราม',
+        highlight: 'ขยายเครือข่ายธนาคารกรุงเทพสู่ศูนย์กลางการเงินระดับภูมิภาคเอเชีย'
+      },
+      {
+        id: 'bus-jim',
+        name: 'จิม ทอมป์สัน (Jim Thompson)',
+        enName: 'Jim Thompson',
+        category: 'business',
+        role: 'ผู้ฟื้นฟูอุตสาหกรรมผ้าไหมไทยสู่ตลาดโลก',
+        birth: 1906,
+        death: 1967,
+        bio: 'สถาปนิกและอดีตเจ้าหน้าที่ OSS ชาวอเมริกันที่หลงใหลในศิลปะและผ้าทอมือของไทย ก่อตั้งบริษัทอุตสาหกรรมไหมไทย จำกัด ใน พ.ศ. 2491 ยกระดับผ้าไหมไทยให้เป็นที่รู้จักในวงการแฟชั่นโลก',
+        highlight: 'ฟื้นฟูหัตถกรรมผ้าไหมไทยสู่เวทีแฟชั่นระดับสากลและพิพิธภัณฑ์บ้านจิม ทอมป์สัน'
+      },
+      {
+        id: 'bus-chaleo',
+        name: 'เฉลียว อยู่วิทยา',
+        enName: 'Chaleo Yoovidhya',
+        category: 'business',
+        role: 'ผู้คิดค้นเครื่องดื่ม "กระทิงแดง" และผู้ร่วมก่อตั้งแบรนด์ระดับโลก Red Bull',
+        birth: 1923,
+        death: 2012,
+        bio: 'ผู้ก่อตั้งบริษัท ที.ซี. ฟาร์มาซูติคอล อุตสาหกรรม จำกัด คิดค้นสูตรเครื่องดื่มชูกำลัง "กระทิงแดง" ใน พ.ศ. 2518 และร่วมทุนกับ ดีทริช เมเทสซิทซ์ สร้างแบรนด์ Red Bull สู่ตลาดโลก',
+        highlight: 'สร้างสรรค์ "กระทิงแดง / Red Bull" แบรนด์เครื่องดื่มไทยที่ครองตลาดโลก'
+      },
+      {
+        id: 'bus-dhanin',
+        name: 'ธนินท์ เจียรวนนท์',
+        enName: 'Dhanin Chearavanont',
+        category: 'business',
+        role: 'นักธุรกิจผู้ขยายเครือเจริญโภคภัณฑ์ (CP) สู่เกษตรอุตสาหกรรมครบวงจรระดับโลก',
+        birth: 1939,
+        death: 2026,
+        bio: 'นำพาเครือเจริญโภคภัณฑ์ (CP) พัฒนาระบบเกษตรอุตสาหกรรมครบวงจร ขยายการลงทุนสู่ประเทศจีนเป็นต่างชาติรายแรกในเขตเศรษฐกิจพิเศษเซินเจิ้น และต่อยอดสู่ธุรกิจค้าปลีกและโทรคมนาคม',
+        highlight: 'บุกเบิกเกษตรอุตสาหกรรมครบวงจรและการลงทุนต่างชาติรายแรกในเซินเจิ้น'
+      }
+    ];
+
+    // Application State
+    const state = {
+      items: [],
+      calendarMode: 'both', // 'both' | 'be' | 'ce'
+      pxPerYear: 5,
+      activeCategories: new Set(Object.keys(CATEGORIES)),
+      searchQuery: '',
+      scrubberYear: 1868,
+      scrubberFollowMouse: true,
+      selectedItemId: null,
+      contempCategoryFilter: 'all'
+    };
+
+    // Format Year Helper
+    function formatYear(ceYear, mode = state.calendarMode) {
+      if (ceYear === null || ceYear === undefined || Number.isNaN(ceYear)) return 'ปัจจุบัน';
+      const beYear = ceYear + 543;
+      if (mode === 'be') return `พ.ศ. ${beYear}`;
+      if (mode === 'ce') return `ค.ศ. ${ceYear}`;
+      return `พ.ศ. ${beYear} (ค.ศ. ${ceYear})`;
+    }
+
+    function formatShortYear(ceYear, mode = state.calendarMode) {
+      const beYear = ceYear + 543;
+      if (mode === 'be') return `${beYear}`;
+      if (mode === 'ce') return `${ceYear}`;
+      return `${beYear} / ${ceYear}`;
+    }
+
+    // Sanitize & Normalize Dataset Items
+    function sanitizeDataset(rawList) {
+      return rawList
+        .filter((item) => item && typeof item.name === 'string' && Number.isFinite(Number(item.birth)))
+        .map((item, idx) => {
+          const birth = Math.max(MIN_YEAR, Math.min(MAX_YEAR, Math.round(Number(item.birth))));
+          let death = item.death === null || item.death === '' || item.death === undefined
+            ? MAX_YEAR
+            : Math.max(birth, Math.min(MAX_YEAR, Math.round(Number(item.death))));
+          const category = CATEGORIES[item.category] ? item.category : 'leaders';
+          return {
+            id: item.id || `item-${Date.now()}-${idx}`,
+            name: item.name.trim(),
+            enName: (item.enName || '').trim(),
+            category,
+            role: (item.role || '').trim(),
+            birth,
+            death,
+            bio: (item.bio || '').trim(),
+            highlight: (item.highlight || '').trim()
+          };
+        });
+    }
+
+    // Save Database to LocalStorage
+    function saveDatabase(showToast = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+        updateDatasetBadge();
+        if (showToast) {
+          const toast = document.getElementById('db-toast');
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+      } catch (err) {
+        console.error('Failed to save to localStorage:', err);
+      }
+    }
+
+    // Load Database (LocalStorage -> ./figures.json -> Embedded DEFAULT_DATASET)
     async function loadDatabase() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -45,7 +1255,6 @@
         console.warn('Failed to parse saved dataset, checking external figures.json:', err);
       }
 
-      // On first visit (no localStorage edits yet), attempt to fetch external figures.json if hosted alongside index.html on GitHub Pages
       try {
         const resp = await fetch('./figures.json', { cache: 'no-cache' });
         if (resp.ok) {
@@ -57,19 +1266,792 @@
           }
         }
       } catch (err) {
-        // Expected when running locally via file:// or when figures.json is not present; falls back cleanly to embedded dataset
+        // Expected when running locally via file:// or when figures.json is not present
       }
 
       state.items = sanitizeDataset(DEFAULT_DATASET);
       saveDatabase(false);
     }
-// ... existing code ... -->
+
+    function updateDatasetBadge() {
+      const badge = document.getElementById('dataset-badge');
+      badge.textContent = `${state.items.length} บุคคล & เหตุการณ์`;
+    }
+
+    // Greedy Non-Overlapping Interval Lane Packing
+    function packLanes(items) {
+      const sorted = [...items].sort((a, b) => {
+        // Put eras at top or sort chronologically
+        if (a.category === 'eras' && b.category !== 'eras') return -1;
+        if (a.category !== 'eras' && b.category === 'eras') return 1;
+        if (a.birth !== b.birth) return a.birth - b.birth;
+        return (b.death - b.birth) - (a.death - a.birth);
+      });
+
+      const laneEndYears = [];
+      const packed = [];
+
+      // Estimate label padding in years so adjacent short bars don't collide visually
+      const minGapYears = Math.max(4, Math.ceil(95 / state.pxPerYear));
+
+      for (const item of sorted) {
+        const effectiveEnd = item.death + minGapYears;
+        let assignedLane = -1;
+
+        for (let i = 0; i < laneEndYears.length; i++) {
+          if (laneEndYears[i] <= item.birth) {
+            assignedLane = i;
+            laneEndYears[i] = effectiveEnd;
+            break;
+          }
+        }
+
+        if (assignedLane === -1) {
+          assignedLane = laneEndYears.length;
+          laneEndYears.push(effectiveEnd);
+        }
+
+        packed.push({ ...item, lane: assignedLane });
+      }
+
+      return { packed, totalLanes: laneEndYears.length };
+    }
+
+    // Filter Items by Category & Search Query
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.items.filter((item) => {
+        if (!state.activeCategories.has(item.category)) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.enName.toLowerCase().includes(q) ||
+          item.role.toLowerCase().includes(q) ||
+          item.bio.toLowerCase().includes(q) ||
+          String(item.birth).includes(q) ||
+          String(item.birth + 543).includes(q)
+        );
+      });
+    }
+
+    // Render Category Filter Pills
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = '';
+
+      Object.values(CATEGORIES).forEach((cat) => {
+        const isActive = state.activeCategories.has(cat.id);
+        const count = state.items.filter((i) => i.category === cat.id).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+          isActive
+            ? 'shadow-xs opacity-100'
+            : 'bg-parchmentDark/60 text-inkMuted border-ink/20 opacity-55 hover:opacity-85'
+        }`;
+        if (isActive) {
+          btn.style.backgroundColor = cat.bg;
+          btn.style.borderColor = cat.border;
+          btn.style.color = cat.text;
+        }
+
+        btn.innerHTML = `
+          <span class="w-2 h-2 rounded-full border border-white/40" style="background-color: ${isActive ? '#ffffff' : cat.bg}"></span>
+          <span>${cat.shortLabel}</span>
+          <span class="text-[10px] opacity-80">(${count})</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.activeCategories.has(cat.id)) {
+            state.activeCategories.delete(cat.id);
+          } else {
+            state.activeCategories.add(cat.id);
+          }
+          renderCategoryFilters();
+          renderTimeline();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    // Render Rulers, Gridlines, and Timeline Bars
+    function renderTimeline() {
+      const canvas = document.getElementById('timeline-canvas');
+      const topRuler = document.getElementById('top-ruler');
+      const bottomRuler = document.getElementById('bottom-ruler');
+      const gridLayer = document.getElementById('grid-layer');
+      const barsLayer = document.getElementById('bars-layer');
+      const emptyState = document.getElementById('empty-state');
+
+      const leftPad = 60;
+      const rightPad = 180;
+      const totalYears = MAX_YEAR - MIN_YEAR;
+      const canvasWidth = leftPad + totalYears * state.pxPerYear + rightPad;
+
+      canvas.style.width = `${canvasWidth}px`;
+
+      // Tick interval adapts to zoom level
+      const tickStep = state.pxPerYear >= 8 ? 10 : state.pxPerYear >= 4.5 ? 25 : 50;
+
+      let topRulerHtml = '';
+      let bottomRulerHtml = '';
+      let gridHtml = '';
+
+      for (let year = MIN_YEAR; year <= MAX_YEAR; year += 10) {
+        if (year % tickStep !== 0 && year !== MIN_YEAR && year !== MAX_YEAR) continue;
+        const x = leftPad + (year - MIN_YEAR) * state.pxPerYear;
+        const isCentury = year % 100 === 0;
+        const beYear = year + 543;
+
+        let labelMain = '';
+        let labelSub = '';
+        if (state.calendarMode === 'both') {
+          labelMain = `พ.ศ. ${beYear}`;
+          labelSub = `ค.ศ. ${year}`;
+        } else if (state.calendarMode === 'be') {
+          labelMain = `พ.ศ. ${beYear}`;
+          labelSub = '';
+        } else {
+          labelMain = `ค.ศ. ${year}`;
+          labelSub = '';
+        }
+
+        topRulerHtml += `
+          <div class="absolute top-0 bottom-0 -translate-x-1/2 flex flex-col items-center justify-center pointer-events-none" style="left: ${x}px;">
+            <span class="text-[11px] ${isCentury ? 'font-extrabold text-ink' : 'font-semibold text-inkMuted'} whitespace-nowrap leading-none">${labelMain}</span>
+            ${labelSub ? `<span class="text-[9px] text-inkMuted/90 whitespace-nowrap leading-tight mt-0.5">${labelSub}</span>` : ''}
+            <div class="w-px ${isCentury ? 'h-2.5 bg-ink' : 'h-1.5 bg-ink/40'} mt-0.5"></div>
+          </div>
+        `;
+
+        bottomRulerHtml += `
+          <div class="absolute top-0 bottom-0 -translate-x-1/2 flex flex-col items-center justify-center pointer-events-none" style="left: ${x}px;">
+            <div class="w-px ${isCentury ? 'h-2.5 bg-ink' : 'h-1.5 bg-ink/40'} mb-0.5"></div>
+            <span class="text-[10px] ${isCentury ? 'font-extrabold text-ink' : 'font-medium text-inkMuted'} whitespace-nowrap leading-none">${labelMain}</span>
+          </div>
+        `;
+
+        gridHtml += `
+          <div class="absolute top-0 bottom-0 border-l ${isCentury ? 'border-ink/20' : 'border-ink/8'}" style="left: ${x}px;"></div>
+        `;
+      }
+
+      topRuler.innerHTML = topRulerHtml;
+      bottomRuler.innerHTML = bottomRulerHtml;
+      gridLayer.innerHTML = gridHtml;
+
+      // Pack & Render Bars
+      const filtered = getFilteredItems();
+      if (filtered.length === 0) {
+        barsLayer.innerHTML = '';
+        barsLayer.style.height = '200px';
+        emptyState.classList.remove('hidden');
+        updateScrubberVisuals();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const { packed, totalLanes } = packLanes(filtered);
+      const laneHeight = 36;
+      const barHeight = 26;
+
+      barsLayer.style.height = `${Math.max(420, totalLanes * laneHeight + 24)}px`;
+
+      const fragment = document.createDocumentFragment();
+
+      packed.forEach((item) => {
+        const cat = CATEGORIES[item.category] || CATEGORIES.leaders;
+        const startX = leftPad + (item.birth - MIN_YEAR) * state.pxPerYear;
+        const rawWidth = Math.max(10, (item.death - item.birth) * state.pxPerYear);
+        const topY = item.lane * laneHeight + 8;
+
+        const row = document.createElement('div');
+        row.className = 'timeline-item group absolute flex items-center cursor-pointer transition-opacity duration-150';
+        row.style.left = `${startX}px`;
+        row.style.top = `${topY}px`;
+        row.style.height = `${barHeight}px`;
+        row.dataset.id = item.id;
+        row.dataset.birth = item.birth;
+        row.dataset.death = item.death;
+
+        const birthText = formatShortYear(item.birth);
+        const deathText = item.death >= MAX_YEAR ? 'ปัจจุบัน' : formatShortYear(item.death);
+
+        row.innerHTML = `
+          <div class="bar-pill h-full rounded-md border shadow-xs flex items-center px-2 overflow-hidden transition-transform duration-150 group-hover:scale-[1.015] group-hover:shadow-md"
+               style="width: ${rawWidth}px; background-color: ${cat.bg}; border-color: ${cat.border}; color: ${cat.text};">
+            <span class="text-[11px] font-bold truncate">${item.name}</span>
+          </div>
+          <div class="ml-2 flex items-center gap-1.5 whitespace-nowrap">
+            <span class="text-[11px] font-bold text-ink group-hover:text-red-800 transition-colors">${item.name}</span>
+            <span class="text-[10px] font-medium text-inkMuted">(${birthText} – ${deathText})</span>
+            <span class="live-age-badge hidden px-1.5 py-0.2 rounded bg-red-700 text-white text-[10px] font-extrabold shadow-xs"></span>
+          </div>
+        `;
+
+        row.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openInspector(item.id);
+        });
+
+        fragment.appendChild(row);
+      });
+
+      barsLayer.innerHTML = '';
+      barsLayer.appendChild(fragment);
+      updateScrubberVisuals();
+    }
+
+    // Update Vertical Year Scrubber Crosshair & Live Ages
+    function updateScrubberVisuals() {
+      const leftPad = 60;
+      const year = state.scrubberYear;
+      const x = leftPad + (year - MIN_YEAR) * state.pxPerYear;
+
+      const crosshair = document.getElementById('crosshair-line');
+      const tag = document.getElementById('crosshair-tag');
+      const readout = document.getElementById('scrubber-readout');
+      const aliveCountEl = document.getElementById('scrubber-alive-count');
+      const slider = document.getElementById('year-scrubber-slider');
+
+      crosshair.style.left = `${x}px`;
+      slider.value = year;
+
+      const formatted = formatYear(year);
+      tag.textContent = formatted;
+      readout.textContent = formatted;
+
+      let aliveCount = 0;
+      const itemEls = document.querySelectorAll('.timeline-item');
+
+      itemEls.forEach((el) => {
+        const birth = Number(el.dataset.birth);
+        const death = Number(el.dataset.death);
+        const ageBadge = el.querySelector('.live-age-badge');
+        const pill = el.querySelector('.bar-pill');
+
+        if (year >= birth && year <= death) {
+          aliveCount++;
+          const age = year - birth;
+          ageBadge.textContent = age === 0 ? 'ปีเกิด' : `อายุ ${age} ปี`;
+          ageBadge.classList.remove('hidden');
+          el.classList.remove('opacity-45');
+          pill.classList.add('ring-2', 'ring-red-600/70');
+        } else {
+          ageBadge.classList.add('hidden');
+          el.classList.add('opacity-45');
+          pill.classList.remove('ring-2', 'ring-red-600/70');
+        }
+      });
+
+      aliveCountEl.textContent = `ร่วมสมัย ${aliveCount} รายการ`;
+    }
+
+    // Scroll Timeline Smoothly to Center a Specific Year
+    function scrollToYear(ceYear) {
+      const viewport = document.getElementById('timeline-viewport');
+      const leftPad = 60;
+      const targetX = leftPad + (ceYear - MIN_YEAR) * state.pxPerYear;
+      const centeredLeft = Math.max(0, targetX - viewport.clientWidth / 2);
+
+      viewport.scrollTo({ left: centeredLeft, behavior: 'smooth' });
+      state.scrubberYear = ceYear;
+      updateScrubberVisuals();
+    }
+
+    // Contemporary Overlap Inspector Drawer
+    function openInspector(itemId) {
+      const item = state.items.find((i) => i.id === itemId);
+      if (!item) return;
+      state.selectedItemId = itemId;
+
+      const cat = CATEGORIES[item.category] || CATEGORIES.leaders;
+      const drawer = document.getElementById('inspector-drawer');
+
+      const badge = document.getElementById('insp-category-badge');
+      badge.textContent = cat.label;
+      badge.className = `inline-block px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wide mb-1 ${cat.badgeBg}`;
+
+      document.getElementById('insp-name').textContent = item.name;
+      document.getElementById('insp-role').textContent = item.enName ? `${item.role} • ${item.enName}` : item.role;
+
+      const deathLabel = item.death >= MAX_YEAR ? 'ปัจจุบัน (พ.ศ. 2569 / ค.ศ. 2026)' : formatYear(item.death);
+      document.getElementById('insp-years').textContent = `${formatYear(item.birth)} – ${deathLabel}`;
+
+      const spanYears = item.death - item.birth;
+      document.getElementById('insp-age').textContent =
+        item.category === 'eras'
+          ? `ระยะเวลาต่อเนื่อง ${spanYears} ปี`
+          : item.death >= MAX_YEAR
+          ? `อายุปัจจุบัน ${spanYears} ปี (ยังมีชีวิตอยู่)`
+          : `สิริอายุ ${spanYears} ปี`;
+
+      document.getElementById('insp-bio').textContent = item.bio || 'ไม่มีข้อมูลประวัติเพิ่มเติม';
+      const hlBox = document.getElementById('insp-highlight-box');
+      if (item.highlight) {
+        hlBox.textContent = `★ จุดเด่นสำคัญ: ${item.highlight}`;
+        hlBox.classList.remove('hidden');
+      } else {
+        hlBox.classList.add('hidden');
+      }
+
+      renderContemporariesList();
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeInspector() {
+      state.selectedItemId = null;
+      document.getElementById('inspector-drawer').classList.add('translate-x-full');
+    }
+
+    function renderContemporariesList() {
+      const item = state.items.find((i) => i.id === state.selectedItemId);
+      if (!item) return;
+
+      const filterCat = state.contempCategoryFilter;
+      const listEl = document.getElementById('insp-contemp-list');
+      const countEl = document.getElementById('insp-contemp-count');
+
+      const contemporaries = state.items
+        .filter((other) => {
+          if (other.id === item.id) return false;
+          if (filterCat !== 'all' && other.category !== filterCat) return false;
+          const overlapStart = Math.max(item.birth, other.birth);
+          const overlapEnd = Math.min(item.death, other.death);
+          return overlapEnd >= overlapStart;
+        })
+        .map((other) => {
+          const overlapStart = Math.max(item.birth, other.birth);
+          const overlapEnd = Math.min(item.death, other.death);
+          const overlapYears = overlapEnd - overlapStart + 1;
+          const ageDiff = item.birth - other.birth; // positive = other is older
+          return { other, overlapStart, overlapEnd, overlapYears, ageDiff };
+        })
+        .sort((a, b) => b.overlapYears - a.overlapYears);
+
+      countEl.textContent = contemporaries.length;
+
+      if (contemporaries.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-inkMuted bg-white/60 border border-ink/10 rounded-lg p-3 text-center">ไม่พบบุคคลหรือเหตุการณ์ร่วมสมัยในหมวดหมู่นี้</div>`;
+        return;
+      }
+
+      listEl.innerHTML = contemporaries
+        .map(({ other, overlapStart, overlapEnd, overlapYears, ageDiff }) => {
+          const cat = CATEGORIES[other.category] || CATEGORIES.leaders;
+          let ageDiffText = '';
+          if (item.category !== 'eras' && other.category !== 'eras') {
+            if (ageDiff > 0) ageDiffText = `อายุมากกว่า ${ageDiff} ปี`;
+            else if (ageDiff < 0) ageDiffText = `อายุน้อยกว่า ${Math.abs(ageDiff)} ปี`;
+            else ageDiffText = 'เกิดปีเดียวกัน';
+          }
+
+          return `
+            <div data-open-id="${other.id}" class="contemp-card p-2.5 rounded-xl bg-white/85 hover:bg-white border border-ink/15 hover:border-ink/40 cursor-pointer transition shadow-2xs">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cat.bg}"></span>
+                    <span class="text-xs font-extrabold text-ink">${other.name}</span>
+                  </div>
+                  <p class="text-[11px] text-inkMuted mt-0.5 line-clamp-1">${other.role}</p>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-900/10 text-amber-950 text-[10px] font-bold">
+                  ร่วมสมัย ${overlapYears} ปี
+                </span>
+              </div>
+              <div class="mt-1.5 pt-1.5 border-t border-ink/10 flex items-center justify-between text-[10px] text-inkMuted">
+                <span>ช่วงซ้อนทับ: พ.ศ. ${overlapStart + 543}–${overlapEnd + 543}</span>
+                ${ageDiffText ? `<span class="font-semibold text-ink">${ageDiffText}</span>` : ''}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('.contemp-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const nextId = card.dataset.openId;
+          const nextItem = state.items.find((i) => i.id === nextId);
+          if (nextItem) {
+            scrollToYear(Math.round((nextItem.birth + nextItem.death) / 2));
+            openInspector(nextId);
+          }
+        });
+      });
+    }
+
+    // Database Modal Logic (Form + Raw JSON)
+    function openDbModal(initialTab = 'form', editItemId = null) {
+      const modal = document.getElementById('db-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      syncJsonTextarea();
+
+      if (editItemId) {
+        populateFormForEdit(editItemId);
+      } else {
+        resetFormToNew();
+      }
+
+      switchDbTab(initialTab);
+    }
+
+    function closeDbModal() {
+      const modal = document.getElementById('db-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchDbTab(tabName) {
+      const formTab = document.getElementById('db-tab-form');
+      const jsonTab = document.getElementById('db-tab-json');
+      document.querySelectorAll('.db-tab-btn').forEach((btn) => {
+        const isSelected = btn.dataset.dbTab === tabName;
+        btn.classList.toggle('border-ink', isSelected);
+        btn.classList.toggle('text-ink', isSelected);
+        btn.classList.toggle('border-transparent', !isSelected);
+        btn.classList.toggle('text-inkMuted', !isSelected);
+      });
+
+      if (tabName === 'form') {
+        formTab.classList.remove('hidden');
+        jsonTab.classList.add('hidden');
+      } else {
+        syncJsonTextarea();
+        formTab.classList.add('hidden');
+        jsonTab.classList.remove('hidden');
+      }
+    }
+
+    function updateFormBePreview() {
+      const bVal = Number(document.getElementById('form-birth').value);
+      const dVal = Number(document.getElementById('form-death').value);
+      document.getElementById('form-birth-be').textContent = bVal ? `พ.ศ. ${bVal + 543}` : 'พ.ศ. —';
+      document.getElementById('form-death-be').textContent = dVal ? `พ.ศ. ${dVal + 543}` : 'พ.ศ. 2569 (ปัจจุบัน)';
+    }
+
+    function resetFormToNew() {
+      document.getElementById('figure-form').reset();
+      document.getElementById('form-id').value = '';
+      document.getElementById('form-mode-label').textContent = 'โหมด: เพิ่มบุคคลหรือเหตุการณ์ใหม่';
+      document.getElementById('form-delete-btn').classList.add('hidden');
+      updateFormBePreview();
+    }
+
+    function populateFormForEdit(itemId) {
+      const item = state.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('form-id').value = item.id;
+      document.getElementById('form-name').value = item.name;
+      document.getElementById('form-enName').value = item.enName || '';
+      document.getElementById('form-category').value = item.category;
+      document.getElementById('form-role').value = item.role;
+      document.getElementById('form-birth').value = item.birth;
+      document.getElementById('form-death').value = item.death;
+      document.getElementById('form-bio').value = item.bio;
+      document.getElementById('form-highlight').value = item.highlight || '';
+
+      document.getElementById('form-mode-label').textContent = `โหมดแก้ไข: ${item.name}`;
+      document.getElementById('form-delete-btn').classList.remove('hidden');
+      updateFormBePreview();
+    }
+
+    function syncJsonTextarea() {
+      document.getElementById('json-error-banner').classList.add('hidden');
+      document.getElementById('json-textarea').value = JSON.stringify(state.items, null, 2);
+    }
+
+    function renderAll() {
+      updateDatasetBadge();
+      renderCategoryFilters();
+      renderTimeline();
+      if (state.selectedItemId) {
+        const stillExists = state.items.some((i) => i.id === state.selectedItemId);
+        if (stillExists) openInspector(state.selectedItemId);
+        else closeInspector();
+      }
+    }
+
+    // Initialize Interactive Event Listeners
+    function initEventListeners() {
+      // Calendar mode switcher
+      document.querySelectorAll('.cal-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.calendarMode = btn.dataset.calMode;
+          document.querySelectorAll('.cal-mode-btn').forEach((b) => {
+            const active = b.dataset.calMode === state.calendarMode;
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-parchment', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-ink', !active);
+          });
+          renderTimeline();
+          if (state.selectedItemId) openInspector(state.selectedItemId);
+        });
+      });
+
+      // Zoom controls
+      const zoomSlider = document.getElementById('zoom-slider');
+      zoomSlider.addEventListener('input', (e) => {
+        state.pxPerYear = Number(e.target.value);
+        renderTimeline();
+      });
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        state.pxPerYear = Math.min(12, state.pxPerYear + 1);
+        zoomSlider.value = state.pxPerYear;
+        renderTimeline();
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        state.pxPerYear = Math.max(2, state.pxPerYear - 1);
+        zoomSlider.value = state.pxPerYear;
+        renderTimeline();
+      });
+
+      // Search input
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderTimeline();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderTimeline();
+      });
+
+      // Era jump buttons
+      document.querySelectorAll('.era-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scrollToYear(Number(btn.dataset.jumpYear));
+        });
+      });
+
+      // Select / Clear All Categories
+      document.getElementById('select-all-cats').addEventListener('click', () => {
+        state.activeCategories = new Set(Object.keys(CATEGORIES));
+        renderCategoryFilters();
+        renderTimeline();
+      });
+      document.getElementById('clear-all-cats').addEventListener('click', () => {
+        state.activeCategories.clear();
+        renderCategoryFilters();
+        renderTimeline();
+      });
+
+      // Year Scrubber Slider & Mouse Hover Tracking
+      const scrubberSlider = document.getElementById('year-scrubber-slider');
+      scrubberSlider.addEventListener('input', (e) => {
+        state.scrubberYear = Number(e.target.value);
+        updateScrubberVisuals();
+      });
+
+      const lockBtn = document.getElementById('toggle-scrubber-lock');
+      lockBtn.addEventListener('click', () => {
+        state.scrubberFollowMouse = !state.scrubberFollowMouse;
+        lockBtn.textContent = state.scrubberFollowMouse ? 'ตามเมาส์: เปิด' : 'ตามเมาส์: ล็อก';
+      });
+
+      const viewport = document.getElementById('timeline-viewport');
+      const canvas = document.getElementById('timeline-canvas');
+
+      canvas.addEventListener('mousemove', (e) => {
+        if (!state.scrubberFollowMouse) return;
+        const rect = canvas.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        const leftPad = 60;
+        const rawYear = Math.round(MIN_YEAR + (relX - leftPad) / state.pxPerYear);
+        const clampedYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, rawYear));
+        if (clampedYear !== state.scrubberYear) {
+          state.scrubberYear = clampedYear;
+          updateScrubberVisuals();
+        }
+      });
+
+      // Drag-to-pan timeline viewport
+      let isDragging = false;
+      let startX = 0;
+      let scrollStartLeft = 0;
+
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.timeline-item')) return;
+        isDragging = true;
+        startX = e.pageX - viewport.offsetLeft;
+        scrollStartLeft = viewport.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+      viewport.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - viewport.offsetLeft;
+        const walk = (x - startX) * 1.3;
+        viewport.scrollLeft = scrollStartLeft - walk;
+      });
+
+      // Inspector Drawer Controls
+      document.getElementById('close-inspector-btn').addEventListener('click', closeInspector);
+      document.getElementById('insp-jump-birth').addEventListener('click', () => {
+        const item = state.items.find((i) => i.id === state.selectedItemId);
+        if (item) scrollToYear(item.birth);
+      });
+      document.getElementById('insp-edit-item').addEventListener('click', () => {
+        if (state.selectedItemId) openDbModal('form', state.selectedItemId);
+      });
+      document.getElementById('insp-contemp-filter').addEventListener('change', (e) => {
+        state.contempCategoryFilter = e.target.value;
+        renderContemporariesList();
+      });
+
+      // DB Modal Controls
+      document.getElementById('open-db-btn').addEventListener('click', () => openDbModal('form'));
+      document.getElementById('close-db-modal-btn').addEventListener('click', closeDbModal);
+      document.querySelectorAll('.db-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchDbTab(btn.dataset.dbTab));
+      });
+
+      document.getElementById('form-birth').addEventListener('input', updateFormBePreview);
+      document.getElementById('form-death').addEventListener('input', updateFormBePreview);
+      document.getElementById('form-reset-new-btn').addEventListener('click', resetFormToNew);
+
+      document.getElementById('figure-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const existingId = document.getElementById('form-id').value;
+        const birth = Number(document.getElementById('form-birth').value);
+        const deathRaw = document.getElementById('form-death').value;
+        const death = deathRaw === '' ? MAX_YEAR : Number(deathRaw);
+
+        const record = sanitizeDataset([
+          {
+            id: existingId || `custom-${Date.now()}`,
+            name: document.getElementById('form-name').value,
+            enName: document.getElementById('form-enName').value,
+            category: document.getElementById('form-category').value,
+            role: document.getElementById('form-role').value,
+            birth,
+            death,
+            bio: document.getElementById('form-bio').value,
+            highlight: document.getElementById('form-highlight').value
+          }
+        ])[0];
+
+        if (existingId) {
+          const idx = state.items.findIndex((i) => i.id === existingId);
+          if (idx !== -1) state.items[idx] = record;
+        } else {
+          state.items.push(record);
+        }
+
+        saveDatabase(true);
+        renderAll();
+        scrollToYear(record.birth);
+        openInspector(record.id);
+        closeDbModal();
+      });
+
+      document.getElementById('form-delete-btn').addEventListener('click', () => {
+        const existingId = document.getElementById('form-id').value;
+        if (!existingId) return;
+        state.items = state.items.filter((i) => i.id !== existingId);
+        saveDatabase(true);
+        if (state.selectedItemId === existingId) closeInspector();
+        renderAll();
+        closeDbModal();
+      });
+
+      // Raw JSON Editor Controls
+      document.getElementById('json-format-btn').addEventListener('click', () => {
+        const errBanner = document.getElementById('json-error-banner');
+        try {
+          const parsed = JSON.parse(document.getElementById('json-textarea').value);
+          document.getElementById('json-textarea').value = JSON.stringify(parsed, null, 2);
+          errBanner.classList.add('hidden');
+        } catch (err) {
+          errBanner.textContent = `รูปแบบ JSON ไม่ถูกต้อง: ${err.message}`;
+          errBanner.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('json-apply-btn').addEventListener('click', () => {
+        const errBanner = document.getElementById('json-error-banner');
+        try {
+          const parsed = JSON.parse(document.getElementById('json-textarea').value);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            throw new Error('ข้อมูลต้องเป็น JSON Array ที่มีอย่างน้อย 1 รายการ');
+          }
+          state.items = sanitizeDataset(parsed);
+          errBanner.classList.add('hidden');
+          saveDatabase(true);
+          renderAll();
+        } catch (err) {
+          errBanner.textContent = `บันทึกไม่สำเร็จ: ${err.message}`;
+          errBanner.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('json-export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'figures.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('json-import-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const errBanner = document.getElementById('json-error-banner');
+          try {
+            const parsed = JSON.parse(String(ev.target.result));
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+              throw new Error('ไฟล์ JSON ต้องเป็น Array ของข้อมูลบุคคล');
+            }
+            state.items = sanitizeDataset(parsed);
+            syncJsonTextarea();
+            saveDatabase(true);
+            renderAll();
+          } catch (err) {
+            errBanner.textContent = `นำเข้าไฟล์ไม่สำเร็จ: ${err.message}`;
+            errBanner.classList.remove('hidden');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('json-reset-default-btn').addEventListener('click', () => {
+        state.items = sanitizeDataset(DEFAULT_DATASET);
+        syncJsonTextarea();
+        saveDatabase(true);
+        renderAll();
+      });
+
+      // Escape key closes modal/drawer
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDbModal();
+          closeInspector();
+        }
+      });
+    }
+
     // Boot Application
     window.addEventListener('DOMContentLoaded', async () => {
       await loadDatabase();
       initEventListeners();
       renderAll();
-      // Start centered around the dynamic modern/Rattanakosin transition (1767–1950)
       setTimeout(() => scrollToYear(1782), 60);
     });
   </script>
